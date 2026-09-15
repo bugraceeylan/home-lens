@@ -1,0 +1,396 @@
+---
+description: Flutter UI rules — thin presentation, theme tokens, loading/error/empty states, AutoRoute, widget extraction
+globs:
+  - "lib/features/**/view/**/*.dart"
+  - "lib/features/**/widgets/**/*.dart"
+  - "lib/core/widgets/**/*.dart"
+  - "lib/app.dart"
+alwaysApply: false
+---
+
+# Flutter UI Rules
+
+## UI Responsibility
+
+UI code is responsible for:
+
+- Rendering
+- User interaction
+- Layout
+- Animation
+- Presentation-only formatting
+- Calling ViewModel actions
+
+UI must not contain business logic.
+
+---
+
+# Architecture Boundary
+
+UI must follow:
+
+Widget/Page
+    ↓
+ViewModel
+    ↓
+UseCase
+
+Never:
+
+- Widget/Page → Firebase
+- Widget/Page → Repository
+- Widget/Page → API
+- Widget/Page → Hive
+
+---
+
+# ViewModel Access
+
+Views should access ViewModels through the project's established dependency injection and MobX pattern.
+
+Do not instantiate ViewModels manually if GetIt is already the project convention.
+
+---
+
+# Build Method
+
+Keep `build()` readable.
+
+Do not perform:
+
+- API calls
+- Database queries
+- Heavy computation
+- Side effects
+- State mutation
+
+inside `build()`.
+
+The build method should primarily describe UI.
+
+---
+
+# Widget Extraction
+
+Do not create unnecessary helper methods such as:
+
+```dart
+Widget _buildHeader() {}
+
+Widget _buildCard() {}
+
+Widget _buildButton() {}
+```
+
+when the UI represents a meaningful reusable component.
+
+Prefer dedicated widgets:
+
+```text
+UserHeader
+ProductCard
+PrimaryButton
+EmptyState
+LoadingView
+```
+
+However, do not split every 5-line widget into another file.
+
+Extract a widget when at least one of these is true:
+
+- It is reusable.
+- It has meaningful responsibility.
+- It improves readability.
+- It has independent state.
+- It is large enough to distract from the parent UI.
+- It can be tested independently.
+
+---
+
+# Project UI Toolkit
+
+Do not use raw `Container` in app UI.
+
+Use `CustomContainer` (`lib/core/widgets/custom_container.dart`).
+
+Use core extensions for size, padding, radius, and dates.
+
+See `.cursor/rules/design-system.mdc` for the full toolkit rules.
+
+---
+
+# UI Components
+
+Reuse existing project components before creating new ones.
+
+Before creating:
+
+- Button
+- TextField
+- Dialog
+- BottomSheet
+- Card
+- Loading indicator
+- Empty state
+
+search the existing project for an equivalent component.
+
+Do not create duplicate design-system components.
+
+---
+
+# Responsive Design
+
+UI must work across supported screen sizes.
+
+Avoid hardcoded screen dimensions when unnecessary.
+
+Do not rely on:
+
+```dart
+MediaQuery.sizeOf(context).width
+```
+
+for every small layout decision.
+
+Prefer Flutter's responsive layout primitives where appropriate:
+
+- Expanded
+- Flexible
+- LayoutBuilder
+- ConstrainedBox
+- FractionallySizedBox
+- Wrap
+
+Use MediaQuery when actual screen information is required.
+
+---
+
+# Hardcoded Dimensions
+
+Avoid excessive hardcoded values.
+
+Prefer centralized design constants when the project has them.
+
+Examples:
+
+- Spacing
+- Border radius
+- Icon sizes
+- Typography
+- Button heights
+
+Do not create a new constant file for every feature.
+
+Follow the existing design-system convention.
+
+---
+
+# Theme
+
+Use the application's ThemeData/design system.
+
+Do not hardcode colors throughout widgets.
+
+Avoid:
+
+```dart
+Color(0xFF...)
+```
+
+repeated across many files.
+
+Prefer:
+
+```dart
+Theme.of(context).colorScheme.primary
+```
+
+or the project's centralized theme tokens.
+
+---
+
+# Text
+
+User-facing strings must go through `easy_localization`.
+
+- Add the key to both `assets/translations/tr.json` and `assets/translations/en.json`.
+- Add the same key to `lib/core/l10n/locale_keys.dart`.
+- Use `LocaleKeys.something.tr()` in views/widgets.
+
+Forbidden:
+
+```dart
+Text('Giriş yap')
+```
+
+Correct:
+
+```dart
+Text(LocaleKeys.authLogin.tr())
+```
+
+ViewModels store localization keys, not translated text.
+
+Translate in the UI:
+
+```dart
+errorMessage?.tr()
+```
+
+Do not call `.tr()` inside UseCases, repositories, or DataSources.
+
+Do not add another localization package.
+
+---
+
+# Loading States
+
+Every asynchronous screen should have a clear visual loading state when required.
+
+Avoid blank screens while data is loading.
+
+Prefer existing project loading components.
+
+---
+
+# Error States
+
+Display meaningful UI for errors.
+
+Do not expose:
+
+- Stack traces
+- Firebase exception dumps
+- Raw API responses
+
+to users.
+
+Use presentation-level error messages.
+
+---
+
+# Empty States
+
+Distinguish between:
+
+- Loading
+- Error
+- Empty
+- Successful data
+
+Do not use a generic loading spinner for an empty dataset.
+
+---
+
+# Forms
+
+Form validation belongs primarily outside the widget when it represents business rules.
+
+Simple presentation-only validation may remain in the UI.
+
+Business validation should be reusable and testable.
+
+Avoid duplicating validation rules across widgets.
+
+---
+
+# Navigation
+
+Use AutoRoute.
+
+Do not directly use Navigator APIs when an AutoRoute equivalent exists.
+
+Navigation should remain easy to trace.
+
+Do not hide important navigation logic inside deeply nested widgets.
+
+---
+
+# Lists
+
+For dynamic lists:
+
+- Use `ListView.builder`.
+- Avoid building large lists eagerly.
+- Provide stable keys when needed.
+- Avoid unnecessary rebuilds.
+
+Do not perform API/database operations inside item builders.
+
+---
+
+# Performance
+
+Avoid unnecessary widget rebuilds.
+
+Do not:
+
+- Perform expensive work in `build()`.
+- Create expensive objects repeatedly inside build.
+- Trigger network requests from build.
+- Create reactions repeatedly during build.
+
+Use MobX observables intentionally.
+
+---
+
+# Animations
+
+Animations should have clear lifecycle ownership.
+
+Dispose controllers when necessary.
+
+Prefer existing animation components before introducing custom animation infrastructure.
+
+Do not add animations merely for visual complexity.
+
+---
+
+# UI Architecture
+
+Presentation should remain thin.
+
+Prefer:
+
+```text
+Page
+ ├── Layout
+ ├── Widgets
+ └── ViewModel interaction
+```
+
+Avoid:
+
+```text
+Page
+ ├── Firebase queries
+ ├── Business calculations
+ ├── Repository calls
+ ├── API requests
+ └── Navigation infrastructure
+```
+
+---
+
+# Accessibility
+
+When appropriate:
+
+- Use semantic labels.
+- Maintain sufficient touch target sizes.
+- Do not communicate important information through color alone.
+- Ensure text remains readable at supported text scales.
+
+---
+
+# UI Consistency
+
+Before creating a new UI pattern:
+
+1. Search the project.
+2. Find an existing equivalent.
+3. Reuse it if appropriate.
+4. Only create a new component if there is a real difference.
+
+Do not create visually inconsistent duplicate components.

@@ -1,0 +1,525 @@
+---
+description: Production Dart quality — type/null safety, naming, SOLID, DRY, error handling, testing, focused changes
+alwaysApply: true
+---
+
+# Code Quality Rules
+
+## General
+
+Write production-quality Dart code.
+
+Prioritize:
+
+- Readability
+- Correctness
+- Maintainability
+- Type safety
+- Testability
+- Simplicity
+
+Do not optimize for the shortest possible implementation.
+
+Do not overengineer simple requirements.
+
+---
+
+# Analyzer
+
+Use `very_good_analysis` as the project lint set.
+
+Do not use `flutter_lints` as the primary ruleset.
+
+Follow `analysis_options.yaml`. Do not disable a lint project-wide to make a single file pass.
+
+Exception: `unnecessary_type_name_in_constructor` stays off. Constructors use the class name (`HomeView()`, not `new()`).
+
+Required conventions:
+
+- Single quotes
+- Package imports (`package:home_lens/...`), not relative imports
+- `prefer_const_constructors`
+- `sort_constructors_first`
+- `always_declare_return_types`
+- `avoid_print` — use a logger when logging is required
+- Do not leave unawaited futures
+- Use the class name in constructors (`HomeView()`, not `new()`)
+
+`public_member_api_docs` is disabled because this is an application, not a published package.
+
+`library_private_types_in_public_api` is disabled because MobX ViewModels use:
+
+```dart
+class HomeViewModel = _HomeViewModel with _$HomeViewModel;
+```
+
+Generated files are excluded from analysis:
+
+- `*.g.dart`
+- `*.gr.dart`
+- `*.freezed.dart`
+- `*.gen.dart`
+
+After implementation, `flutter analyze` must be clean.
+
+---
+
+# Localization
+
+User-facing text uses `easy_localization`.
+
+- Keys live in `assets/translations/tr.json` and `assets/translations/en.json`.
+- Dart constants live in `lib/core/l10n/locale_keys.dart`.
+- Views/widgets call `LocaleKeys.x.tr()`.
+- ViewModels store keys, not translated sentences.
+
+Do not hardcode Turkish or English UI copy in widgets.
+
+---
+
+# Type Safety
+
+Avoid:
+
+```dart
+dynamic
+```
+
+unless there is a concrete technical reason.
+
+Avoid:
+
+```dart
+Map<String, dynamic>
+```
+
+when a proper model/type can be used.
+
+Prefer explicit types.
+
+Do not silence analyzer warnings without understanding the underlying issue.
+
+---
+
+# Null Safety
+
+Use Dart null safety correctly.
+
+Do not use `!` simply to silence the analyzer.
+
+Bad:
+
+```dart
+user!.profile!.name!
+```
+
+Prefer safe handling:
+
+```dart
+final name = user?.profile?.name;
+```
+
+or validate the required state explicitly.
+
+If a value is guaranteed non-null by a real invariant, make that invariant explicit rather than scattering force unwraps.
+
+---
+
+# Naming
+
+Use descriptive names.
+
+Preferred:
+
+```text
+UserRepository
+GetUserUseCase
+UserRemoteDataSource
+UserViewModel
+```
+
+Avoid vague names:
+
+```text
+Manager
+Helper
+Handler
+Stuff
+Data
+Thing
+Common
+```
+
+Do not abbreviate names unnecessarily.
+
+---
+
+# File Naming
+
+Use snake_case.
+
+Examples:
+
+```text
+user_model.dart
+user_repository.dart
+user_repository_impl.dart
+get_user_use_case.dart
+user_view_model.dart
+user_page.dart
+```
+
+Class names use PascalCase.
+
+Variables and methods use camelCase.
+
+---
+
+# Single Responsibility
+
+A class should have one clear responsibility.
+
+Avoid classes that simultaneously:
+
+- Fetch data
+- Transform data
+- Manage UI state
+- Navigate
+- Validate business rules
+- Persist data
+
+Split responsibility according to the architecture.
+
+---
+
+# SOLID
+
+Follow SOLID principles pragmatically.
+
+Especially:
+
+### Single Responsibility
+
+One class should have one meaningful responsibility.
+
+### Dependency Inversion
+
+High-level modules should depend on abstractions.
+
+Example:
+
+ViewModel
+→ UseCase abstraction/contract
+
+UseCase
+→ Repository interface
+
+Repository implementation
+→ DataSource
+
+### Open/Closed
+
+Prefer extending behavior without modifying unrelated existing code.
+
+### Interface Segregation
+
+Do not create huge repository interfaces containing unrelated operations.
+
+---
+
+# DRY
+
+Do not duplicate meaningful business logic.
+
+If the same logic exists in multiple places:
+
+1. Determine whether it is actually the same responsibility.
+2. Identify the correct architectural layer.
+3. Extract only if reuse provides real value.
+
+Do not create abstractions solely because two lines look similar.
+
+---
+
+# KISS
+
+Prefer simple code.
+
+Do not turn:
+
+```dart
+final isPremium = user.plan == Plan.premium;
+```
+
+into five classes.
+
+Architecture should solve real problems, not create ceremony.
+
+---
+
+# Error Handling
+
+Never silently ignore errors.
+
+Forbidden:
+
+```dart
+catch (_) {}
+```
+
+unless there is a documented and intentional reason.
+
+Do not catch an exception merely to rethrow it unchanged without adding context.
+
+Prefer meaningful application-level failures.
+
+---
+
+# Logging
+
+Logs must be useful.
+
+Do not leave excessive debug logs in production code.
+
+Never log:
+
+- Passwords
+- Tokens
+- API keys
+- Refresh tokens
+- Sensitive user data
+
+Do not use print statements as permanent application logging.
+
+If the project has a logging abstraction, use it.
+
+---
+
+# Async Code
+
+Avoid unhandled Futures.
+
+Prefer explicit async flow.
+
+Every async operation should have a clear error-handling strategy.
+
+Avoid unnecessary nested async callbacks.
+
+Prefer readable sequential async code when concurrency is not required.
+
+---
+
+# Resource Management
+
+Dispose resources that require disposal.
+
+Examples:
+
+- TextEditingController
+- AnimationController
+- ScrollController
+- StreamSubscription
+- Timer
+- MobX ReactionDisposer
+- FocusNode
+
+Every resource must have a clear lifecycle owner.
+
+---
+
+# Collections
+
+Avoid unnecessary mutable global collections.
+
+Prefer immutable data where practical.
+
+When exposing collections from domain/application layers, avoid allowing consumers to mutate internal state unexpectedly.
+
+---
+
+# Comments
+
+Do not comment obvious code.
+
+Bad:
+
+```dart
+// Set loading to true
+isLoading = true;
+```
+
+Prefer comments that explain:
+
+- Why something is necessary.
+- A non-obvious business rule.
+- A workaround.
+- An external API limitation.
+- A lifecycle constraint.
+
+---
+
+# TODO
+
+Do not create vague TODOs.
+
+Bad:
+
+```text
+TODO: fix this later
+TODO: improve
+TODO: maybe refactor
+```
+
+A TODO should explain the concrete missing work.
+
+---
+
+# Dependencies
+
+Do not add a package for a problem that can reasonably be solved with existing project dependencies or Dart/Flutter APIs.
+
+Before adding a package:
+
+1. Check whether the project already has a solution.
+2. Check whether Flutter/Dart provides the capability.
+3. Check whether an existing dependency can solve it.
+4. Add a new dependency only when justified.
+
+Do not introduce alternative packages that duplicate existing functionality.
+
+---
+
+# Generated Code
+
+Never manually modify:
+
+```text
+*.g.dart
+*.freezed.dart
+```
+
+Modify source files and regenerate.
+
+---
+
+# Testing
+
+New business logic should be testable.
+
+Prioritize tests for:
+
+- UseCases
+- Repository behavior
+- Data transformations
+- Validation
+- Important ViewModel behavior
+
+Do not write meaningless tests that only verify implementation details.
+
+---
+
+# Refactoring
+
+Do not perform unrelated refactors while implementing a feature.
+
+Avoid:
+
+- Mass renaming
+- Package replacement
+- Architecture replacement
+- Formatting unrelated files
+- Rewriting working code
+
+unless explicitly requested.
+
+Keep changes focused.
+
+---
+
+# Before Editing
+
+Before modifying code:
+
+1. Read the relevant files.
+2. Understand the current implementation.
+3. Search for usages.
+4. Check dependencies.
+5. Identify side effects.
+6. Make the smallest safe change.
+
+Never assume a file can be changed safely without checking how it is used.
+
+---
+
+# Before Creating
+
+Before creating a new:
+
+- Repository
+- UseCase
+- DataSource
+- Model
+- ViewModel
+- Widget
+- Service
+- Helper
+- Utility
+
+search the project for an existing equivalent.
+
+Reuse existing code when appropriate.
+
+---
+
+# Verification
+
+After implementation:
+
+1. Run formatter if appropriate.
+2. Run `flutter analyze`.
+3. Run relevant tests.
+4. Check generated code.
+5. Check imports.
+6. Check dependency registrations.
+7. Check route registrations when applicable.
+8. Review changed files.
+9. Remove unnecessary code.
+10. Ensure no unrelated files were modified.
+
+Do not consider a task complete merely because the code compiles locally.
+
+---
+
+# Cursor Behavior
+
+When implementing a task:
+
+- Do not blindly follow the user's wording if it conflicts with the established architecture.
+- Preserve existing working behavior.
+- Do not invent new patterns.
+- Do not modify unrelated code.
+- Prefer the smallest correct implementation.
+- Inspect existing code before generating new files.
+- Follow these rules consistently across the entire project.
+
+If a requirement is ambiguous, infer from existing project conventions before introducing a new approach.
+
+---
+
+# Final Principle
+
+The goal is not maximum abstraction.
+
+The goal is:
+
+Clean architecture
++
+Simple code
++
+Predictable patterns
++
+Strong separation of concerns
++
+Easy maintenance
++
+Testability

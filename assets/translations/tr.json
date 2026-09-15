@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "Home Lens"
+  },
+  "auth": {
+    "email": "E-posta",
+    "password": "Şifre",
+    "login": "Giriş yap",
+    "email_password_required": "E-posta ve şifre gerekli."
+  },
+  "main": {
+    "home": "Ana Sayfa",
+    "profile": "Profil"
+  },
+  "home": {
+    "subtitle": "Ana sayfa"
+  },
+  "profile": {
+    "guest_name": "Kullanıcı",
+    "logout": "Çıkış yap"
+  },
+  "error": {
+    "unknown": "Beklenmeyen bir hata oluştu.",
+    "network": "Ağ bağlantısı kurulamadı."
+  },
+  "date": {
+    "select": "Tarih seçin"
+  }
+}

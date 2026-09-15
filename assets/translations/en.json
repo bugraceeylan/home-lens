@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "Home Lens"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "login": "Log in",
+    "email_password_required": "Email and password are required."
+  },
+  "main": {
+    "home": "Home",
+    "profile": "Profile"
+  },
+  "home": {
+    "subtitle": "Home"
+  },
+  "profile": {
+    "guest_name": "User",
+    "logout": "Log out"
+  },
+  "error": {
+    "unknown": "Something went wrong.",
+    "network": "Could not connect to the network."
+  },
+  "date": {
+    "select": "Select date"
+  }
+}

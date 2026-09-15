@@ -1,0 +1,368 @@
+---
+description: MobX ViewModel rules — observables, actions, DI, async state, reactions, no infrastructure access
+globs:
+  - "lib/features/**/viewmodels/**/*.dart"
+  - "lib/features/**/viewmodel/**/*.dart"
+alwaysApply: false
+---
+
+# MobX ViewModel Rules
+
+## State Management
+
+This project uses MobX for presentation state management.
+
+Do not introduce:
+
+- Provider
+- Riverpod
+- Bloc
+- Cubit
+- GetX
+- ChangeNotifier
+
+MobX is the standard state-management solution.
+
+---
+
+# ViewModel Responsibility
+
+A ViewModel is responsible for:
+
+- Presentation state
+- Loading state
+- Error state
+- User actions
+- Calling UseCases
+- Mapping domain results to presentation state
+- Reactive UI state
+- Managing presentation-specific lifecycle when required
+
+A ViewModel must NOT:
+
+- Access Firebase directly
+- Access Firestore directly
+- Access Hive directly
+- Perform HTTP requests directly
+- Instantiate repositories manually
+- Instantiate UseCases manually
+- Contain widget code
+- Perform navigation through infrastructure
+- Contain database queries
+
+---
+
+# Standard ViewModel Structure
+
+Preferred:
+
+```dart
+class UserViewModel = _UserViewModel with _$UserViewModel;
+
+abstract class _UserViewModel with Store {
+  final GetUserUseCase getUserUseCase;
+
+  _UserViewModel(this.getUserUseCase);
+
+  @observable
+  UserEntity? user;
+
+  @observable
+  bool isLoading = false;
+
+  @observable
+  String? errorMessage;
+
+  @action
+  Future<void> loadUser(String userId) async {
+    isLoading = true;
+    errorMessage = null;
+
+    try {
+      user = await getUserUseCase(userId);
+    } on Object catch (error) {
+      errorMessage = mapErrorToMessage(error);
+    } finally {
+      isLoading = false;
+    }
+  }
+}
+```
+
+Follow the project's existing MobX conventions if they differ.
+
+---
+
+# Observables
+
+Use `@observable` for state that the UI must react to.
+
+Examples:
+
+- user
+- products
+- selectedItem
+- isLoading
+- errorMessage
+- form values
+- pagination state
+
+Do not make every variable observable.
+
+Only state that requires reactive updates should be observable.
+
+---
+
+# Actions
+
+Use `@action` for operations that mutate observable state.
+
+Example:
+
+```dart
+@action
+Future<void> loadProducts() async {
+  isLoading = true;
+
+  try {
+    products = await getProductsUseCase();
+  } finally {
+    isLoading = false;
+  }
+}
+```
+
+Do not perform network requests or state mutations from computed properties.
+
+---
+
+# Computed
+
+Use `@computed` for derived state.
+
+Example:
+
+```dart
+@computed
+bool get hasUser => user != null;
+```
+
+Computed properties must not:
+
+- Perform network calls
+- Write state
+- Access external services
+- Trigger side effects
+
+Computed values should be deterministic.
+
+---
+
+# Async State
+
+Every async action must correctly handle:
+
+- Loading
+- Success
+- Error
+- Completion
+
+Preferred:
+
+```dart
+try {
+  isLoading = true;
+  errorMessage = null;
+
+  // ...
+} on Object catch (error) {
+  errorMessage = mapErrorToMessage(error);
+} finally {
+  isLoading = false;
+}
+```
+
+Do not leave `isLoading` true after an exception.
+
+Catch clauses must specify a type:
+
+```dart
+} on Object catch (error) {
+```
+
+Do not use a bare `catch (error)` without `on`.
+
+---
+
+# Complex State
+
+If a screen has complex async state, prefer a dedicated state model instead of many independent booleans.
+
+Avoid contradictory state combinations such as:
+
+```text
+isLoading = true
+hasError = true
+hasData = true
+```
+
+unless the UI intentionally supports that state.
+
+When appropriate, use Freezed sealed states.
+
+Example concept:
+
+```text
+Initial
+Loading
+Success
+Error
+```
+
+Follow the existing project convention.
+
+---
+
+# ViewModel Dependencies
+
+Dependencies must be injected.
+
+Preferred:
+
+```dart
+UserViewModel(
+  GetUserUseCase getUserUseCase,
+)
+```
+
+Forbidden:
+
+```dart
+UserViewModel() {
+  final repository = UserRepositoryImpl();
+}
+```
+
+Never access GetIt directly from inside a ViewModel if constructor injection is possible.
+
+Prefer constructor injection.
+
+---
+
+# ViewModel Initialization
+
+When a ViewModel requires initial loading:
+
+- Keep initialization explicit.
+- Do not hide complex network operations inside constructors.
+- Use a clear initialization action when appropriate.
+
+Example:
+
+```dart
+@action
+Future<void> initialize() async {
+  await loadUser();
+  await loadProducts();
+}
+```
+
+Avoid constructors that trigger uncontrolled async side effects.
+
+From a widget `initState`, wrap fire-and-forget loading with `unawaited(...)`.
+
+---
+
+# Reactions
+
+Use MobX reactions only when there is a genuine reactive requirement.
+
+Every reaction must have a clear lifecycle.
+
+Dispose reactions when the ViewModel is disposed according to the project's lifecycle convention.
+
+Do not create reactions inside frequently rebuilt widgets.
+
+---
+
+# Timers and Streams
+
+Any Timer, StreamSubscription, reaction, listener, or controller owned by a ViewModel must have a clear disposal strategy.
+
+Never create a long-lived resource without lifecycle management.
+
+---
+
+# Error Handling
+
+Do not expose raw infrastructure exceptions directly to the UI.
+
+Convert errors into application-level presentation state.
+
+Example:
+
+```dart
+errorMessage = mapErrorToMessage(error);
+```
+
+Prefer reusable error mapping rather than duplicating error-message logic across ViewModels.
+
+---
+
+# ViewModel Size
+
+Do not allow ViewModels to become god classes.
+
+If a ViewModel contains:
+
+- Large business algorithms
+- Complex validation rules
+- Data transformation logic
+- Multiple unrelated workflows
+
+move the responsibility to the appropriate UseCase/domain abstraction.
+
+The ViewModel should coordinate presentation, not become the entire application.
+
+---
+
+# Forbidden ViewModel Code
+
+Never write:
+
+```dart
+FirebaseFirestore.instance...
+FirebaseAuth.instance...
+FirebaseStorage.instance...
+Hive.box(...)
+Dio(...)
+http.get(...)
+```
+
+inside a ViewModel.
+
+Never write:
+
+```dart
+final repository = UserRepositoryImpl();
+```
+
+inside a ViewModel.
+
+Never put widget construction inside a ViewModel.
+
+Never put business-critical rules only inside UI callbacks.
+
+---
+
+# MobX Code Generation
+
+Do not manually modify:
+
+```text
+*.g.dart
+```
+
+When MobX source changes, run the project's code-generation command.
+
+Always ensure generated files are synchronized before completion.

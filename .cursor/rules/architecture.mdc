@@ -1,0 +1,687 @@
+---
+description: Clean Architecture constitution — feature-based layers, dependency flow, GetIt, AutoRoute, Firebase/API boundaries
+alwaysApply: true
+---
+
+# Flutter Architecture Rules
+
+## Core Principle
+
+This project follows Clean Architecture with feature-based organization.
+
+The architecture must prioritize:
+
+- Maintainability
+- Testability
+- Separation of concerns
+- Type safety
+- Explicit dependencies
+- Simple and readable code
+- Consistent patterns
+
+Do not introduce a new architectural pattern when an existing project pattern already solves the problem.
+
+Before implementing or modifying a feature:
+
+1. Inspect the existing project structure.
+2. Find the closest existing feature.
+3. Follow its established patterns.
+4. Reuse existing abstractions where appropriate.
+5. Only introduce a new abstraction when there is a concrete architectural reason.
+
+Never make large architectural changes just to implement a small feature.
+
+---
+
+# Architecture Dependency Flow
+
+The standard dependency direction is:
+
+Presentation
+    ↓
+ViewModel
+    ↓
+UseCase
+    ↓
+Repository Interface
+    ↓
+Repository Implementation
+    ↓
+DataSource
+    ↓
+External Service
+
+Example:
+
+UserPage
+    ↓
+UserViewModel
+    ↓
+GetUserUseCase
+    ↓
+UserRepository
+    ↓
+UserRepositoryImpl
+    ↓
+UserRemoteDataSource
+    ↓
+Firebase / REST API
+
+Dependencies must point inward.
+
+Presentation must never depend directly on infrastructure.
+
+---
+
+# Feature-Based Structure
+
+Use feature-based folder organization.
+
+Preferred structure:
+
+```text
+lib/
+├── core/
+│   ├── constants/
+│   ├── di/
+│   ├── error/
+│   ├── extensions/      # SizeExt, padding, radius, date, DeviceConfig
+│   ├── l10n/            # LocaleKeys, AppLocales
+│   ├── network/
+│   ├── router/
+│   ├── storage/
+│   ├── theme/
+│   ├── utils/
+│   └── widgets/         # CustomContainer and shared UI primitives
+│
+├── features/
+│   ├── auth/
+│   │   ├── data/
+│   │   │   ├── datasources/
+│   │   │   ├── models/
+│   │   │   └── repositories/
+│   │   │
+│   │   ├── domain/
+│   │   │   ├── entities/
+│   │   │   ├── repositories/
+│   │   │   └── usecases/
+│   │   │
+│   │   ├── view/
+│   │   ├── viewmodels/
+│   │   └── widgets/
+│   │
+│   └── ...
+│
+└── main.dart
+```
+
+Feature-specific code belongs inside its feature.
+
+Do not create global feature-specific folders such as:
+
+- repositories/
+- services/
+- managers/
+- controllers/
+- viewmodels/
+
+unless the code is genuinely shared infrastructure.
+
+---
+
+# Domain Layer
+
+The domain layer must remain independent from infrastructure.
+
+Domain may contain:
+
+- Entities
+- Repository interfaces
+- UseCases
+- Business rules
+
+Domain must not directly depend on:
+
+- Firebase
+- Firestore
+- FirebaseAuth
+- Dio
+- HTTP clients
+- Hive
+- Flutter UI
+- GetIt
+- platform-specific APIs
+
+Avoid infrastructure imports in domain.
+
+---
+
+# Entities
+
+Entities represent business concepts.
+
+Example:
+
+- UserEntity
+- ProductEntity
+- OrderEntity
+
+Entities should not depend on external API or database structures.
+
+Do not expose:
+
+- DocumentSnapshot
+- FirebaseUser
+- QuerySnapshot
+- API response DTOs
+- HTTP response objects
+
+through domain entities.
+
+---
+
+# Models
+
+Models belong to the data layer.
+
+Example:
+
+`data/models/user_model.dart`
+
+Models are responsible for translating external data.
+
+Typical flow:
+
+JSON / Firestore
+    ↓
+UserModel
+    ↓
+UserEntity
+
+Models may contain:
+
+- fromJson
+- toJson
+- fromFirestore
+- toFirestore
+- toEntity
+- fromEntity
+
+Do not place business rules inside models.
+
+---
+
+# Repository Pattern
+
+Repository interfaces belong to domain.
+
+Repository implementations belong to data.
+
+Example:
+
+```dart
+abstract class UserRepository {
+  Future<UserEntity> getUser(String userId);
+
+  Future<void> updateUser(UserEntity user);
+}
+```
+
+Implementation:
+
+```dart
+class UserRepositoryImpl implements UserRepository {
+  final UserRemoteDataSource remoteDataSource;
+
+  UserRepositoryImpl(this.remoteDataSource);
+
+  @override
+  Future<UserEntity> getUser(String userId) async {
+    final model = await remoteDataSource.getUser(userId);
+    return model.toEntity();
+  }
+
+  @override
+  Future<void> updateUser(UserEntity user) async {
+    await remoteDataSource.updateUser(
+      UserModel.fromEntity(user),
+    );
+  }
+}
+```
+
+Rules:
+
+- ViewModels must not depend on RepositoryImpl.
+- ViewModels should depend on UseCases.
+- UseCases depend on repository interfaces.
+- Repository implementations coordinate data sources.
+- Repositories must not contain UI logic.
+- Repositories must not perform navigation.
+- Repositories must not show dialogs/snackbars.
+
+---
+
+# DataSources
+
+DataSources are responsible for external data access.
+
+Examples:
+
+- UserRemoteDataSource
+- UserLocalDataSource
+- AuthRemoteDataSource
+- ProductRemoteDataSource
+
+DataSources may communicate directly with:
+
+- Firebase
+- Firestore
+- Firebase Auth
+- REST APIs
+- GraphQL
+- Hive
+
+DataSources must not contain:
+
+- UI logic
+- MobX state
+- Navigation
+- SnackBars
+- Dialogs
+- Widget code
+
+---
+
+# Firebase Rules
+
+Firebase must never be accessed directly from:
+
+- Pages
+- Widgets
+- ViewModels
+- UseCases
+- Domain entities
+
+Firebase access belongs to the data/infrastructure layer.
+
+Forbidden:
+
+```dart
+class UserViewModel {
+  Future<void> loadUser() async {
+    final snapshot =
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(userId)
+            .get();
+  }
+}
+```
+
+Correct:
+
+UserViewModel
+    ↓
+GetUserUseCase
+    ↓
+UserRepository
+    ↓
+UserRepositoryImpl
+    ↓
+UserRemoteDataSource
+    ↓
+Firebase
+
+---
+
+# API Rules
+
+HTTP/API clients must never be called directly from:
+
+- Pages
+- Widgets
+- ViewModels
+- Domain entities
+- UseCases
+
+Correct:
+
+ViewModel
+    ↓
+UseCase
+    ↓
+Repository
+    ↓
+RemoteDataSource
+    ↓
+API Client
+
+Do not leak API DTOs into the presentation layer.
+
+---
+
+# Local Storage Rules
+
+Hive or another persistence mechanism must not be accessed directly from:
+
+- Pages
+- Widgets
+- ViewModels
+- Domain entities
+
+Correct:
+
+ViewModel
+    ↓
+UseCase
+    ↓
+Repository
+    ↓
+LocalDataSource
+    ↓
+Hive
+
+Storage keys must follow one centralized project convention.
+
+Do not scatter raw storage key strings throughout the application.
+
+---
+
+# UseCases
+
+UseCases represent meaningful application actions.
+
+Examples:
+
+- GetUserUseCase
+- UpdateUserUseCase
+- DeleteUserUseCase
+- LoginUseCase
+- LogoutUseCase
+- CreateOrderUseCase
+- GetProductsUseCase
+
+Example:
+
+```dart
+class GetUserUseCase {
+  final UserRepository repository;
+
+  GetUserUseCase(this.repository);
+
+  Future<UserEntity> call(String userId) {
+    return repository.getUser(userId);
+  }
+}
+```
+
+UseCases should contain application/business orchestration.
+
+Do not create useless UseCases solely to wrap one trivial line when the project pattern does not require it.
+
+However, when a feature already follows a UseCase-based architecture, maintain that architecture consistently.
+
+---
+
+# Dependency Injection
+
+Use GetIt for dependency injection.
+
+Dependencies must be registered centrally.
+
+Preferred dependency chain:
+
+DataSource
+    ↓
+RepositoryImpl
+    ↓
+Repository
+    ↓
+UseCase
+    ↓
+ViewModel
+
+Example:
+
+```dart
+getIt.registerLazySingleton<UserRemoteDataSource>(
+  () => UserRemoteDataSourceImpl(),
+);
+
+getIt.registerLazySingleton<UserRepository>(
+  () => UserRepositoryImpl(getIt()),
+);
+
+getIt.registerLazySingleton<GetUserUseCase>(
+  () => GetUserUseCase(getIt()),
+);
+
+getIt.registerFactory<UserViewModel>(
+  () => UserViewModel(getIt()),
+);
+```
+
+Do not manually instantiate dependencies inside:
+
+- Pages
+- Widgets
+- ViewModels
+
+Forbidden:
+
+```dart
+final repository = UserRepositoryImpl();
+```
+
+---
+
+# Navigation
+
+Use AutoRoute for application navigation.
+
+Prefer the existing AutoRoute architecture.
+
+Do not use:
+
+```dart
+Navigator.push(...)
+Navigator.pop(...)
+```
+
+when an equivalent AutoRoute implementation exists.
+
+Do not put route configuration inside ViewModels or repositories.
+
+Navigation belongs to the presentation/navigation layer.
+
+---
+
+# Architecture Boundaries
+
+Forbidden shortcuts:
+
+- Widget → Firebase
+- Widget → API
+- Widget → Hive
+- ViewModel → Firebase
+- ViewModel → API
+- ViewModel → Hive
+- ViewModel → RepositoryImpl
+- ViewModel → Dio()
+- Page → Repository
+- Page → FirebaseFirestore.instance
+- Page → UseCase
+
+The standard flow is:
+
+Page
+    ↓
+MobX ViewModel
+    ↓
+UseCase
+    ↓
+Repository Interface
+    ↓
+Repository Implementation
+    ↓
+DataSource
+    ↓
+External Service
+
+---
+
+# Avoid Architecture Overengineering
+
+Do not automatically create:
+
+- Service
+- Manager
+- Controller
+- Provider
+- Helper
+- Coordinator
+- Factory
+- Handler
+
+Every abstraction must have a clear responsibility.
+
+Avoid:
+
+ViewModel
+    ↓
+Manager
+    ↓
+Service
+    ↓
+Helper
+    ↓
+Repository
+    ↓
+DataSource
+
+Prefer:
+
+ViewModel
+    ↓
+UseCase
+    ↓
+Repository
+    ↓
+DataSource
+
+Keep the architecture strong but practical.
+
+---
+
+# Feature Creation Procedure
+
+When creating a new feature:
+
+1. Inspect similar existing features.
+2. Identify the established naming conventions.
+3. Create the feature folder.
+4. Create domain entities when required.
+5. Create repository interfaces.
+6. Create models.
+7. Create data sources when external data is required.
+8. Create repository implementations.
+9. Create UseCases for meaningful actions.
+10. Create the MobX ViewModel.
+11. Create views and widgets.
+12. Register dependencies in GetIt.
+13. Register routes in AutoRoute if required.
+14. Run code generation when required.
+15. Run analyzer.
+16. Run relevant tests.
+
+Do not skip layers simply because implementation is faster without them.
+
+---
+
+# Modifying Existing Features
+
+Before modifying a feature:
+
+1. Read the ViewModel.
+2. Read related UseCases.
+3. Read the Repository interface.
+4. Read the Repository implementation.
+5. Read relevant DataSources.
+6. Understand the current data flow.
+7. Make the smallest architectural change necessary.
+
+Do not rewrite working architecture unnecessarily.
+
+If the requested change can be implemented locally, do not refactor unrelated code.
+
+---
+
+# Existing Code Has Priority
+
+The existing project implementation is the source of truth for:
+
+- Naming
+- Dependency registration
+- Error handling
+- Navigation conventions
+- Model mapping
+- API conventions
+- Firebase conventions
+- UI state conventions
+
+If existing code follows a valid pattern, reuse it.
+
+Do not create competing patterns.
+
+---
+
+# Generated Files
+
+Never manually implement logic inside generated files.
+
+Examples:
+
+- `*.g.dart`
+- `*.gr.dart`
+- `*.freezed.dart`
+- `*.gen.dart`
+
+Modify the source file and regenerate.
+
+Use the project's existing code-generation commands.
+
+---
+
+# Security
+
+Never log:
+
+- Passwords
+- Authentication tokens
+- Refresh tokens
+- API keys
+- Private user data
+- Sensitive authentication information
+
+Never hardcode secrets.
+
+Never commit secrets to Git.
+
+---
+
+# Final Architecture Check
+
+Before considering implementation complete, verify:
+
+- Presentation does not access infrastructure.
+- ViewModels use UseCases.
+- UseCases use repository abstractions.
+- Repository implementations are inside data.
+- Models are inside data.
+- Domain does not depend on Firebase/API/Hive.
+- Dependencies are registered in GetIt.
+- Routes use AutoRoute.
+- Generated files are updated.
+- No unnecessary Service/Manager/Helper layer was introduced.
+- No unrelated architecture was changed.

@@ -1,0 +1,149 @@
+---
+description: Home Lens UI toolkit — CustomContainer, size/padding/radius/date extensions, DeviceConfig. Do not use raw Container.
+alwaysApply: true
+---
+
+# Project UI Toolkit
+
+Shared UI primitives live in `lib/core/widgets` and `lib/core/extensions`.
+
+Do not duplicate these utilities inside features.
+
+Do not keep feature-specific widgets in `core/`.
+
+---
+
+# CustomContainer instead of Container
+
+Do not use Flutter's raw `Container` for app UI.
+
+Use `CustomContainer` from `lib/core/widgets/custom_container.dart`.
+
+It already handles:
+
+- Responsive `width` / `height` via `SizeExt` (`.w()` / `.h()`)
+- Border radius (including only-top / only-bottom / per-corner)
+- Border, shadow, gradient, image, shape
+- Optional `onTap` with InkWell
+- Minimum 44pt tap target when tappable
+- Horizontal/vertical padding via `h` and `v`
+
+Forbidden:
+
+```dart
+Container(
+  width: 200,
+  height: 48,
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(12),
+  ),
+  child: child,
+)
+```
+
+Correct:
+
+```dart
+CustomContainer(
+  width: 0.9,
+  height: 0.06,
+  color: Theme.of(context).colorScheme.surface,
+  borderRadius: 12,
+  onTap: onPressed,
+  child: child,
+)
+```
+
+`CustomContainer.width` and `CustomContainer.height` are **screen fractions**, not pixels.
+
+- `width: 0.9` → 90% of screen width
+- `height: 0.06` → 6% of screen height
+
+Do not pass pixel values such as `200` into `CustomContainer` width/height.
+
+Allowed exceptions:
+
+- Inside `CustomContainer` itself
+- `SizedBox` for gaps/spacers
+- Flutter widgets we do not own
+
+Do not recreate another Container wrapper.
+
+---
+
+# Size
+
+Use `SizeExt` on `num` from `lib/core/extensions/size_config_ext.dart`.
+
+```dart
+0.9.w()
+0.06.h()
+```
+
+Do not scatter `MediaQuery.sizeOf(context)` for ordinary sizing.
+
+`DeviceConfig` must be initialized once at the app root before any `.w()` / `.h()` usage.
+
+```dart
+DeviceConfig().init(context);
+```
+
+This is already done in `HomeLensApp` `builder`. Do not re-initialize it in every page.
+
+---
+
+# Padding
+
+Use `PaddingExtensions` from `lib/core/extensions/app_padding_ext.dart`.
+
+Prefer:
+
+```dart
+child.symmetric(h: 16, v: 8)
+child.all(12)
+child.only(left: 16, top: 8)
+```
+
+On `CustomContainer`, prefer `h` / `v` or `padding` instead of wrapping another `Padding`.
+
+Do not wrap every widget in a raw `Padding` when an extension already exists.
+
+---
+
+# Radius
+
+Use `AppRadiusExt` from `lib/core/extensions/app_radius_ext.dart` when a `BorderRadius` is required outside `CustomContainer`.
+
+```dart
+12.radius
+```
+
+On `CustomContainer`, pass `borderRadius`, `onlyTopRadius`, `onlyBottomRadius`, or per-corner fields. Do not wrap it with another `ClipRRect` just for radius.
+
+---
+
+# Dates
+
+Use the date extensions in `lib/core/extensions/date_format_ext.dart`.
+
+They follow the active locale via `intl`.
+
+```dart
+date.toFormattedDate()
+date.toShortDate()
+date.toLongDate()
+isoString.toLocalizedDate()
+nullableDate.toFormattedDateOrEmpty(LocaleKeys.dateSelect.tr())
+```
+
+Do not hardcode month names in widgets.
+
+---
+
+# Before creating UI
+
+1. Use `CustomContainer` instead of `Container`.
+2. Use existing extensions for size, padding, radius, and dates.
+3. Use Theme tokens for colors.
+4. Search `lib/core/widgets` before creating a new shared widget.

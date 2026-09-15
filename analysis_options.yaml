@@ -1,0 +1,48 @@
+# Home Lens analyzer — Very Good Analysis, aligned with VB10's Flutter setup.
+# https://github.com/VB10/flutter-architecture-template
+# https://github.com/VB10/architecture_template_v2
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.gr.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gen.dart"
+    - "test/.test_coverage.dart"
+    - "bin/cache/**"
+    - "lib/generated_plugin_registrant.dart"
+    - build/**
+    - ios/**
+  errors:
+    invalid_annotation_target: ignore
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # App, not a published package — same as VB10 templates.
+    public_member_api_docs: false
+    # MobX: `class HomeViewModel = _HomeViewModel with _$HomeViewModel`
+    library_private_types_in_public_api: false
+    avoid_print: true
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    avoid_empty_else: true
+    sort_constructors_first: true
+    prefer_const_constructors: true
+    always_use_package_imports: true
+    unawaited_futures: true
+    await_only_futures: true
+    cancel_subscriptions: true
+    prefer_final_locals: true
+    # Keep `ClassName()` constructors. VGA 11's `new()` shorthand is too aggressive.
+    unnecessary_type_name_in_constructor: false
+    # Prefer package imports (GetIt / features). Relative imports fight AutoRoute + DI.
+    prefer_relative_imports: false
+
+formatter:
+  trailing_commas: automate
+  page_width: 80
