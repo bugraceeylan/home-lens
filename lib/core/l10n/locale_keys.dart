@@ -9,6 +9,8 @@ abstract final class LocaleKeys {
   static const mainHome = 'main.home';
   static const mainProfile = 'main.profile';
 
+  static const splashRetry = 'splash.retry';
+
   static const homeSubtitle = 'home.subtitle';
 
   static const profileGuestName = 'profile.guest_name';

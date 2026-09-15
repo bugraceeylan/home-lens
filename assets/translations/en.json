@@ -12,6 +12,9 @@
     "home": "Home",
     "profile": "Profile"
   },
+  "splash": {
+    "retry": "Try again"
+  },
   "home": {
     "subtitle": "Home"
   },

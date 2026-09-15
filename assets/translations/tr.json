@@ -12,6 +12,9 @@
     "home": "Ana Sayfa",
     "profile": "Profil"
   },
+  "splash": {
+    "retry": "Tekrar dene"
+  },
   "home": {
     "subtitle": "Ana sayfa"
   },
