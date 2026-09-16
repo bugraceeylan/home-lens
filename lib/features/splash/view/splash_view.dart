@@ -40,6 +40,7 @@ class _SplashViewState extends State<SplashView> {
 
   PageRouteInfo<void> _routeFor(SplashDestination destination) {
     return switch (destination) {
+      SplashDestination.onboarding => const OnboardingRoute(),
       SplashDestination.auth => const AuthRoute(),
       SplashDestination.main => const MainRoute(),
     };

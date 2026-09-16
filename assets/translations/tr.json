@@ -15,6 +15,17 @@
   "splash": {
     "retry": "Tekrar dene"
   },
+  "onboarding": {
+    "skip": "Atla",
+    "next": "İleri",
+    "get_started": "Başla",
+    "inspect_title": "Evinizi net görün",
+    "inspect_subtitle": "Odaları fotoğraflayarak evinizin güncel kaydını tutun.",
+    "capture_title": "Önemli detayları yakalayın",
+    "capture_subtitle": "Hasar, tadilat ve dikkat edilmesi gereken noktaları işaretleyin.",
+    "report_title": "Her şey tek yerde",
+    "report_subtitle": "Evinizin durumunu takip edin, raporunuzu yanınızda taşıyın."
+  },
   "home": {
     "subtitle": "Ana sayfa"
   },

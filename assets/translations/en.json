@@ -15,6 +15,17 @@
   "splash": {
     "retry": "Try again"
   },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "get_started": "Get started",
+    "inspect_title": "See your home clearly",
+    "inspect_subtitle": "Photograph rooms to keep a current record of your home.",
+    "capture_title": "Capture what matters",
+    "capture_subtitle": "Mark damage, renovations, and details that need attention.",
+    "report_title": "Keep everything in one place",
+    "report_subtitle": "Track your home’s condition and carry the report with you."
+  },
   "home": {
     "subtitle": "Home"
   },

@@ -1,1 +1,1 @@
-enum SplashDestination { auth, main }
+enum SplashDestination { onboarding, auth, main }

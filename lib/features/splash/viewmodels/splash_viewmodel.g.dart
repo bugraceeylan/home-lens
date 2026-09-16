@@ -71,6 +71,28 @@ mixin _$SplashViewModel on _SplashViewModel, Store {
     });
   }
 
+  late final _$hasCompletedOnboardingAtom = Atom(
+    name: '_SplashViewModel.hasCompletedOnboarding',
+    context: context,
+  );
+
+  @override
+  bool get hasCompletedOnboarding {
+    _$hasCompletedOnboardingAtom.reportRead();
+    return super.hasCompletedOnboarding;
+  }
+
+  @override
+  set hasCompletedOnboarding(bool value) {
+    _$hasCompletedOnboardingAtom.reportWrite(
+      value,
+      super.hasCompletedOnboarding,
+      () {
+        super.hasCompletedOnboarding = value;
+      },
+    );
+  }
+
   late final _$destinationAtom = Atom(
     name: '_SplashViewModel.destination',
     context: context,
@@ -115,6 +137,7 @@ mixin _$SplashViewModel on _SplashViewModel, Store {
 isLoading: ${isLoading},
 errorMessage: ${errorMessage},
 isAuthenticated: ${isAuthenticated},
+hasCompletedOnboarding: ${hasCompletedOnboarding},
 destination: ${destination},
 hasError: ${hasError}
     ''';

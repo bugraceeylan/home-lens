@@ -11,6 +11,16 @@ abstract final class LocaleKeys {
 
   static const splashRetry = 'splash.retry';
 
+  static const onboardingSkip = 'onboarding.skip';
+  static const onboardingNext = 'onboarding.next';
+  static const onboardingGetStarted = 'onboarding.get_started';
+  static const onboardingInspectTitle = 'onboarding.inspect_title';
+  static const onboardingInspectSubtitle = 'onboarding.inspect_subtitle';
+  static const onboardingCaptureTitle = 'onboarding.capture_title';
+  static const onboardingCaptureSubtitle = 'onboarding.capture_subtitle';
+  static const onboardingReportTitle = 'onboarding.report_title';
+  static const onboardingReportSubtitle = 'onboarding.report_subtitle';
+
   static const homeSubtitle = 'home.subtitle';
 
   static const profileGuestName = 'profile.guest_name';

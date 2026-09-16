@@ -18,6 +18,9 @@ abstract class _SplashViewModel with Store {
   bool isAuthenticated = false;
 
   @observable
+  bool hasCompletedOnboarding = false;
+
+  @observable
   SplashDestination? destination;
 
   @computed
@@ -45,8 +48,13 @@ abstract class _SplashViewModel with Store {
   @action
   Future<void> userInit() async {
     isAuthenticated = false;
-    destination = isAuthenticated
-        ? SplashDestination.main
-        : SplashDestination.auth;
+    hasCompletedOnboarding = false;
+    if (isAuthenticated) {
+      destination = SplashDestination.main;
+      return;
+    }
+    destination = hasCompletedOnboarding
+        ? SplashDestination.auth
+        : SplashDestination.onboarding;
   }
 }
