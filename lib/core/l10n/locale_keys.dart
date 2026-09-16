@@ -15,6 +15,8 @@ abstract final class LocaleKeys {
   static const onboardingSkip = 'onboarding.skip';
   static const onboardingNext = 'onboarding.next';
   static const onboardingGetStarted = 'onboarding.get_started';
+  static const onboardingGoogleSignIn = 'onboarding.google_sign_in';
+  static const onboardingCredit = 'onboarding.credit';
   static const onboardingListingImage = 'onboarding.listing_image';
   static const onboardingLiveScan = 'onboarding.live_scan';
   static const onboardingFullFrameVisible = 'onboarding.full_frame_visible';
@@ -105,12 +107,44 @@ abstract final class LocaleKeys {
       'onboarding.report_contents_questions_title';
   static const onboardingReportContentsQuestionsSubtitle =
       'onboarding.report_contents_questions_subtitle';
-  static const onboardingCaptureTitle = 'onboarding.capture_title';
-  static const onboardingCaptureSubtitle = 'onboarding.capture_subtitle';
-  static const onboardingReportTitle = 'onboarding.report_title';
-  static const onboardingReportSubtitle = 'onboarding.report_subtitle';
-  static const onboardingAlertsTitle = 'onboarding.alerts_title';
-  static const onboardingAlertsSubtitle = 'onboarding.alerts_subtitle';
+  static const onboardingMarketCardTitle = 'onboarding.market_card_title';
+  static const onboardingMarketThisMonth = 'onboarding.market_this_month';
+  static const onboardingMarketRankOneName = 'onboarding.market_rank_one_name';
+  static const onboardingMarketRankOneMeta = 'onboarding.market_rank_one_meta';
+  static const onboardingMarketRankOneDelta =
+      'onboarding.market_rank_one_delta';
+  static const onboardingMarketRankTwoName = 'onboarding.market_rank_two_name';
+  static const onboardingMarketRankTwoMeta = 'onboarding.market_rank_two_meta';
+  static const onboardingMarketRankTwoDelta =
+      'onboarding.market_rank_two_delta';
+  static const onboardingMarketRankThreeName =
+      'onboarding.market_rank_three_name';
+  static const onboardingMarketRankThreeMeta =
+      'onboarding.market_rank_three_meta';
+  static const onboardingMarketRankThreeDelta =
+      'onboarding.market_rank_three_delta';
+  static const onboardingMarketBadge = 'onboarding.market_badge';
+  static const onboardingMarketHeading = 'onboarding.market_heading';
+  static const onboardingMarketHeadingAccent =
+      'onboarding.market_heading_accent';
+  static const onboardingMarketSubtitle = 'onboarding.market_subtitle';
+  static const onboardingMarketHotNeighborhoods =
+      'onboarding.market_hot_neighborhoods';
+  static const onboardingMarketPriceChanges = 'onboarding.market_price_changes';
+  static const onboardingMarketProTrends = 'onboarding.market_pro_trends';
+  static const onboardingGetStartedBadge = 'onboarding.get_started_badge';
+  static const onboardingGetStartedHeading = 'onboarding.get_started_heading';
+  static const onboardingGetStartedHeadingAccent =
+      'onboarding.get_started_heading_accent';
+  static const onboardingGetStartedSubtitle = 'onboarding.get_started_subtitle';
+  static const onboardingGetStartedListingTitle =
+      'onboarding.get_started_listing_title';
+  static const onboardingGetStartedListingSubtitle =
+      'onboarding.get_started_listing_subtitle';
+  static const onboardingGetStartedQuakeTitle =
+      'onboarding.get_started_quake_title';
+  static const onboardingGetStartedQuakeSubtitle =
+      'onboarding.get_started_quake_subtitle';
 
   static const homeSubtitle = 'home.subtitle';
 

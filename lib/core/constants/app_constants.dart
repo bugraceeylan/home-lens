@@ -3,6 +3,9 @@ abstract final class AppConstants {
   static const String logoAsset = 'assets/images/app_logo.png';
   static const String onboardingWelcomeListingAsset =
       'assets/images/onboarding_welcome_listing.jpg';
+  static const String onboardingAdvisorAsset =
+      'assets/images/onboarding_advisor.jpg';
+  static const String iconGoogle = 'assets/icons/google.svg';
   static const String iconAnalytics = 'assets/icons/analytics.svg';
   static const String iconShield = 'assets/icons/shield.svg';
   static const String iconWarning = 'assets/icons/warning.svg';

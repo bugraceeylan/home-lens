@@ -2,9 +2,8 @@ enum OnboardingPageKind {
   welcome,
   analysisTips,
   reportContents,
-  capture,
-  report,
-  alerts,
+  market,
+  getStarted,
 }
 
 class OnboardingPageData {

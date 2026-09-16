@@ -25,19 +25,14 @@ abstract class _OnboardingViewModel with Store {
       subtitleKey: LocaleKeys.onboardingReportContentsSubtitle,
     ),
     OnboardingPageData(
-      kind: OnboardingPageKind.capture,
-      titleKey: LocaleKeys.onboardingCaptureTitle,
-      subtitleKey: LocaleKeys.onboardingCaptureSubtitle,
+      kind: OnboardingPageKind.market,
+      titleKey: LocaleKeys.onboardingMarketHeading,
+      subtitleKey: LocaleKeys.onboardingMarketSubtitle,
     ),
     OnboardingPageData(
-      kind: OnboardingPageKind.report,
-      titleKey: LocaleKeys.onboardingReportTitle,
-      subtitleKey: LocaleKeys.onboardingReportSubtitle,
-    ),
-    OnboardingPageData(
-      kind: OnboardingPageKind.alerts,
-      titleKey: LocaleKeys.onboardingAlertsTitle,
-      subtitleKey: LocaleKeys.onboardingAlertsSubtitle,
+      kind: OnboardingPageKind.getStarted,
+      titleKey: LocaleKeys.onboardingGetStartedHeading,
+      subtitleKey: LocaleKeys.onboardingGetStartedSubtitle,
     ),
   ];
 

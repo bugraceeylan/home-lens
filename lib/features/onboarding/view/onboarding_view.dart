@@ -9,9 +9,10 @@ import 'package:home_lens/core/router/app_router.gr.dart';
 import 'package:home_lens/features/onboarding/viewmodels/onboarding_page_data.dart';
 import 'package:home_lens/features/onboarding/viewmodels/onboarding_viewmodel.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_analysis_tips_page.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_get_started_page.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_header.dart';
-import 'package:home_lens/features/onboarding/widgets/onboarding_page_content.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_market_page.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_report_contents_page.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_welcome_page.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -112,6 +113,7 @@ class _OnboardingScaffold extends StatelessWidget {
               currentIndex: viewModel.currentIndex,
               isLastPage: viewModel.isLastPage,
               onNext: onNext,
+              onGoogleSignIn: onSkip,
               onPageChanged: onPageSelected,
             ),
           ),
@@ -129,9 +131,8 @@ class _OnboardingScaffold extends StatelessWidget {
               const OnboardingAnalysisTipsPage(),
             OnboardingPageKind.reportContents =>
               const OnboardingReportContentsPage(),
-            OnboardingPageKind.capture ||
-            OnboardingPageKind.report ||
-            OnboardingPageKind.alerts => OnboardingPageContent(page: page),
+            OnboardingPageKind.market => const OnboardingMarketPage(),
+            OnboardingPageKind.getStarted => const OnboardingGetStartedPage(),
           };
           return child.symmetric(h: 20);
         },
