@@ -23,6 +23,29 @@ abstract final class LocaleKeys {
   static const onboardingMockBedroom = 'onboarding.mock_bedroom';
   static const onboardingMockKitchen = 'onboarding.mock_kitchen';
   static const onboardingMockBuilding = 'onboarding.mock_building';
+  static const onboardingWelcomeAnalysisLabel =
+      'onboarding.welcome_analysis_label';
+  static const onboardingWelcomeReady = 'onboarding.welcome_ready';
+  static const onboardingWelcomeListingTitle =
+      'onboarding.welcome_listing_title';
+  static const onboardingWelcomeLegalRisk = 'onboarding.welcome_legal_risk';
+  static const onboardingWelcomeLegalRiskValue =
+      'onboarding.welcome_legal_risk_value';
+  static const onboardingWelcomeQuakeRisk = 'onboarding.welcome_quake_risk';
+  static const onboardingWelcomeQuakeRiskValue =
+      'onboarding.welcome_quake_risk_value';
+  static const onboardingWelcomePriceRisk = 'onboarding.welcome_price_risk';
+  static const onboardingWelcomePriceRiskValue =
+      'onboarding.welcome_price_risk_value';
+  static const onboardingWelcomeAffordable = 'onboarding.welcome_affordable';
+  static const onboardingWelcomeAiVerified = 'onboarding.welcome_ai_verified';
+  static const onboardingWelcomeBadge = 'onboarding.welcome_badge';
+  static const onboardingWelcomeTitle = 'onboarding.welcome_title';
+  static const onboardingWelcomeTitleAccent = 'onboarding.welcome_title_accent';
+  static const onboardingWelcomeSubtitle = 'onboarding.welcome_subtitle';
+  static const onboardingWelcomeOcr = 'onboarding.welcome_ocr';
+  static const onboardingWelcomeLiveValuation =
+      'onboarding.welcome_live_valuation';
   static const onboardingTipsBadge = 'onboarding.tips_badge';
   static const onboardingTipsTitle = 'onboarding.tips_title';
   static const onboardingTipsTitleAccent = 'onboarding.tips_title_accent';

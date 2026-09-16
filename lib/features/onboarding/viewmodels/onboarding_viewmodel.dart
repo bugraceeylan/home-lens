@@ -10,6 +10,11 @@ class OnboardingViewModel = _OnboardingViewModel with _$OnboardingViewModel;
 abstract class _OnboardingViewModel with Store {
   final List<OnboardingPageData> pages = const [
     OnboardingPageData(
+      kind: OnboardingPageKind.welcome,
+      titleKey: LocaleKeys.onboardingWelcomeTitle,
+      subtitleKey: LocaleKeys.onboardingWelcomeSubtitle,
+    ),
+    OnboardingPageData(
       kind: OnboardingPageKind.analysisTips,
       titleKey: LocaleKeys.onboardingTipsTitle,
       subtitleKey: LocaleKeys.onboardingTipsSubtitle,

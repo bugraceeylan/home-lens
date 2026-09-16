@@ -57,6 +57,7 @@ class OnboardingPageContent extends StatelessWidget {
 
   IconData _iconFor(OnboardingPageKind kind) {
     return switch (kind) {
+      OnboardingPageKind.welcome => Icons.auto_awesome_outlined,
       OnboardingPageKind.analysisTips => Icons.analytics_outlined,
       OnboardingPageKind.inspect => Icons.home_work_outlined,
       OnboardingPageKind.capture => Icons.photo_camera_outlined,

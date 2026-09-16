@@ -1,4 +1,11 @@
-enum OnboardingPageKind { analysisTips, inspect, capture, report, alerts }
+enum OnboardingPageKind {
+  welcome,
+  analysisTips,
+  inspect,
+  capture,
+  report,
+  alerts,
+}
 
 class OnboardingPageData {
   const OnboardingPageData({

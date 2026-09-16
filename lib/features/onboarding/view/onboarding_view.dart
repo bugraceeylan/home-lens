@@ -12,6 +12,7 @@ import 'package:home_lens/features/onboarding/widgets/onboarding_analysis_tips_p
 import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_header.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_page_content.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_welcome_page.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 @RoutePage()
@@ -105,6 +106,7 @@ class _OnboardingScaffold extends StatelessWidget {
           alignment: Alignment.bottomCenter,
           child: Observer(
             builder: (_) => OnboardingGlassBottomBar(
+              pageController: pageController,
               pageCount: viewModel.pages.length,
               currentIndex: viewModel.currentIndex,
               isLastPage: viewModel.isLastPage,
@@ -120,9 +122,15 @@ class _OnboardingScaffold extends StatelessWidget {
         onPageChanged: (index) => viewModel.currentIndex = index,
         itemBuilder: (context, index) {
           final page = viewModel.pages[index];
-          final child = page.kind == OnboardingPageKind.analysisTips
-              ? const OnboardingAnalysisTipsPage()
-              : OnboardingPageContent(page: page);
+          final child = switch (page.kind) {
+            OnboardingPageKind.welcome => const OnboardingWelcomePage(),
+            OnboardingPageKind.analysisTips =>
+              const OnboardingAnalysisTipsPage(),
+            OnboardingPageKind.inspect ||
+            OnboardingPageKind.capture ||
+            OnboardingPageKind.report ||
+            OnboardingPageKind.alerts => OnboardingPageContent(page: page),
+          };
           return child.symmetric(h: 20);
         },
       ),

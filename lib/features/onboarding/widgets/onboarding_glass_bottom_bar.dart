@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:home_lens/core/l10n/locale_keys.dart';
-import 'package:home_lens/core/widgets/custom_container.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_page_indicator.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class OnboardingGlassBottomBar extends StatelessWidget {
   const OnboardingGlassBottomBar({
+    required this.pageController,
     required this.pageCount,
     required this.currentIndex,
     required this.isLastPage,
@@ -14,6 +15,7 @@ class OnboardingGlassBottomBar extends StatelessWidget {
     super.key,
   });
 
+  final PageController pageController;
   final int pageCount;
   final int currentIndex;
   final bool isLastPage;
@@ -65,11 +67,10 @@ class OnboardingGlassBottomBar extends StatelessWidget {
               glowColor: colorScheme.primaryContainer.withValues(alpha: 0.45),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _OnboardingSegmentDots(
+                child: OnboardingPageIndicator(
+                  pageController: pageController,
                   count: pageCount,
-                  currentIndex: currentIndex,
-                  activeColor: colorScheme.primaryContainer,
-                  inactiveColor: colorScheme.onSurface.withValues(alpha: 0.28),
+                  fallbackIndex: currentIndex,
                 ),
               ),
             ),
@@ -105,74 +106,6 @@ class OnboardingGlassBottomBar extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _OnboardingSegmentDots extends StatelessWidget {
-  const _OnboardingSegmentDots({
-    required this.count,
-    required this.currentIndex,
-    required this.activeColor,
-    required this.inactiveColor,
-  });
-
-  final int count;
-  final int currentIndex;
-  final Color activeColor;
-  final Color inactiveColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var index = 0; index < count; index++) ...[
-          if (index > 0) const SizedBox(width: 8),
-          _OnboardingSegmentDot(
-            isActive: index == currentIndex,
-            activeColor: activeColor,
-            inactiveColor: inactiveColor,
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _OnboardingSegmentDot extends StatelessWidget {
-  const _OnboardingSegmentDot({
-    required this.isActive,
-    required this.activeColor,
-    required this.inactiveColor,
-  });
-
-  final bool isActive;
-  final Color activeColor;
-  final Color inactiveColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomContainer(
-      width: isActive ? 0.056 : 0.016,
-      height: isActive ? 0.008 : 0.007,
-      color: isActive ? activeColor : inactiveColor,
-      borderRadius: 99,
-      shape: isActive ? BoxShape.rectangle : BoxShape.circle,
-      customBoxShadow: isActive
-          ? [
-              BoxShadow(
-                color: activeColor.withValues(alpha: 0.9),
-                blurRadius: 10,
-                spreadRadius: 1,
-              ),
-              BoxShadow(
-                color: activeColor.withValues(alpha: 0.45),
-                blurRadius: 18,
-                spreadRadius: 2,
-              ),
-            ]
-          : null,
     );
   }
 }
