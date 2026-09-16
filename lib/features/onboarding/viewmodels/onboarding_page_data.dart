@@ -1,7 +1,7 @@
 enum OnboardingPageKind {
   welcome,
   analysisTips,
-  inspect,
+  reportContents,
   capture,
   report,
   alerts,

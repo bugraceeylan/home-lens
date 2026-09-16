@@ -57,8 +57,54 @@ abstract final class LocaleKeys {
   static const onboardingChipArea = 'onboarding.chip_area';
   static const onboardingChipDescription = 'onboarding.chip_description';
   static const onboardingMissingInfo = 'onboarding.missing_info';
-  static const onboardingInspectTitle = 'onboarding.inspect_title';
-  static const onboardingInspectSubtitle = 'onboarding.inspect_subtitle';
+  static const onboardingReportContentsTitle =
+      'onboarding.report_contents_title';
+  static const onboardingReportContentsActive =
+      'onboarding.report_contents_active';
+  static const onboardingReportContentsGrade =
+      'onboarding.report_contents_grade';
+  static const onboardingReportContentsSoil = 'onboarding.report_contents_soil';
+  static const onboardingReportContentsSoilValue =
+      'onboarding.report_contents_soil_value';
+  static const onboardingReportContentsCode = 'onboarding.report_contents_code';
+  static const onboardingReportContentsCodeValue =
+      'onboarding.report_contents_code_value';
+  static const onboardingReportContentsPriceBalance =
+      'onboarding.report_contents_price_balance';
+  static const onboardingReportContentsPriceBalanceValue =
+      'onboarding.report_contents_price_balance_value';
+  static const onboardingReportContentsBadge =
+      'onboarding.report_contents_badge';
+  static const onboardingReportContentsHeading =
+      'onboarding.report_contents_heading';
+  static const onboardingReportContentsHeadingAccent =
+      'onboarding.report_contents_heading_accent';
+  static const onboardingReportContentsSubtitle =
+      'onboarding.report_contents_subtitle';
+  static const onboardingReportContentsAiTitle =
+      'onboarding.report_contents_ai_title';
+  static const onboardingReportContentsAiSubtitle =
+      'onboarding.report_contents_ai_subtitle';
+  static const onboardingReportContentsQuakeTitle =
+      'onboarding.report_contents_quake_title';
+  static const onboardingReportContentsQuakeSubtitle =
+      'onboarding.report_contents_quake_subtitle';
+  static const onboardingReportContentsLegalTitle =
+      'onboarding.report_contents_legal_title';
+  static const onboardingReportContentsLegalSubtitle =
+      'onboarding.report_contents_legal_subtitle';
+  static const onboardingReportContentsMarketTitle =
+      'onboarding.report_contents_market_title';
+  static const onboardingReportContentsMarketSubtitle =
+      'onboarding.report_contents_market_subtitle';
+  static const onboardingReportContentsProsTitle =
+      'onboarding.report_contents_pros_title';
+  static const onboardingReportContentsProsSubtitle =
+      'onboarding.report_contents_pros_subtitle';
+  static const onboardingReportContentsQuestionsTitle =
+      'onboarding.report_contents_questions_title';
+  static const onboardingReportContentsQuestionsSubtitle =
+      'onboarding.report_contents_questions_subtitle';
   static const onboardingCaptureTitle = 'onboarding.capture_title';
   static const onboardingCaptureSubtitle = 'onboarding.capture_subtitle';
   static const onboardingReportTitle = 'onboarding.report_title';

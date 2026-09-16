@@ -20,9 +20,9 @@ abstract class _OnboardingViewModel with Store {
       subtitleKey: LocaleKeys.onboardingTipsSubtitle,
     ),
     OnboardingPageData(
-      kind: OnboardingPageKind.inspect,
-      titleKey: LocaleKeys.onboardingInspectTitle,
-      subtitleKey: LocaleKeys.onboardingInspectSubtitle,
+      kind: OnboardingPageKind.reportContents,
+      titleKey: LocaleKeys.onboardingReportContentsHeading,
+      subtitleKey: LocaleKeys.onboardingReportContentsSubtitle,
     ),
     OnboardingPageData(
       kind: OnboardingPageKind.capture,

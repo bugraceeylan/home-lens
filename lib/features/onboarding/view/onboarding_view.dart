@@ -12,6 +12,7 @@ import 'package:home_lens/features/onboarding/widgets/onboarding_analysis_tips_p
 import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_header.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_page_content.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_report_contents_page.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_welcome_page.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
@@ -126,7 +127,8 @@ class _OnboardingScaffold extends StatelessWidget {
             OnboardingPageKind.welcome => const OnboardingWelcomePage(),
             OnboardingPageKind.analysisTips =>
               const OnboardingAnalysisTipsPage(),
-            OnboardingPageKind.inspect ||
+            OnboardingPageKind.reportContents =>
+              const OnboardingReportContentsPage(),
             OnboardingPageKind.capture ||
             OnboardingPageKind.report ||
             OnboardingPageKind.alerts => OnboardingPageContent(page: page),
