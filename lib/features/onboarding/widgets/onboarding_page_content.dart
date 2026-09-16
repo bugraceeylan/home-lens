@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:home_lens/core/extensions/size_config_ext.dart';
 import 'package:home_lens/core/widgets/custom_container.dart';
 import 'package:home_lens/features/onboarding/viewmodels/onboarding_page_data.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
 
 class OnboardingPageContent extends StatelessWidget {
   const OnboardingPageContent({required this.page, super.key});
@@ -14,47 +15,53 @@ class OnboardingPageContent extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        CustomContainer(
-          width: 0.72,
-          height: 0.32,
-          color: colorScheme.primaryContainer,
-          borderRadius: 24,
-          alignment: Alignment.center,
-          child: Icon(
-            _iconFor(page.illustration),
-            size: 0.18.w(),
-            color: colorScheme.onPrimaryContainer,
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      padding: const EdgeInsets.only(
+        bottom: OnboardingGlassBottomBar.reservedHeight,
+      ),
+      child: Column(
+        children: [
+          CustomContainer(
+            width: 0.72,
+            height: 0.28,
+            color: colorScheme.surfaceContainerLow,
+            borderRadius: 16,
+            alignment: Alignment.center,
+            child: Icon(
+              _iconFor(page.kind),
+              size: 0.16.w(),
+              color: colorScheme.primaryContainer,
+            ),
           ),
-        ),
-        const SizedBox(height: 32),
-        Text(
-          page.titleKey.tr(),
-          textAlign: TextAlign.center,
-          style: textTheme.headlineSmall?.copyWith(
-            color: colorScheme.onSurface,
-            fontWeight: FontWeight.w600,
+          const SizedBox(height: 32),
+          Text(
+            page.titleKey.tr(),
+            textAlign: TextAlign.center,
+            style: textTheme.headlineLarge,
           ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          page.subtitleKey.tr(),
-          textAlign: TextAlign.center,
-          style: textTheme.bodyLarge?.copyWith(
-            color: colorScheme.onSurfaceVariant,
+          const SizedBox(height: 12),
+          Text(
+            page.subtitleKey.tr(),
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
-  IconData _iconFor(OnboardingIllustration illustration) {
-    return switch (illustration) {
-      OnboardingIllustration.inspect => Icons.home_work_outlined,
-      OnboardingIllustration.capture => Icons.photo_camera_outlined,
-      OnboardingIllustration.report => Icons.fact_check_outlined,
+  IconData _iconFor(OnboardingPageKind kind) {
+    return switch (kind) {
+      OnboardingPageKind.analysisTips => Icons.analytics_outlined,
+      OnboardingPageKind.inspect => Icons.home_work_outlined,
+      OnboardingPageKind.capture => Icons.photo_camera_outlined,
+      OnboardingPageKind.report => Icons.fact_check_outlined,
+      OnboardingPageKind.alerts => Icons.notifications_active_outlined,
     };
   }
 }

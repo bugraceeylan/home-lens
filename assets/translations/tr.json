@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Home Lens"
+    "name": "Home Lens",
+    "brand": "HomeLens"
   },
   "auth": {
     "email": "E-posta",
@@ -17,14 +18,35 @@
   },
   "onboarding": {
     "skip": "Atla",
-    "next": "İleri",
+    "next": "Devam Et",
     "get_started": "Başla",
+    "listing_image": "İlan Görseli",
+    "live_scan": "Canlı Tarama",
+    "full_frame_visible": "Tam ekran - Tüm bilgiler görünür",
+    "mock_living_room": "SALON • 28 m²",
+    "mock_price": "₺ 4.850.000",
+    "mock_bedroom": "YATAK ODASI • 16 m²",
+    "mock_kitchen": "MUTFAK & BALKON",
+    "mock_building": "Bina Yaşı: 3 | Kadıköy",
+    "tips_badge": "ANALİZ İPUÇLARI",
+    "tips_title": "Daha İyi Sonuç İçin Şunlara ",
+    "tips_title_accent": "Dikkat Et.",
+    "tips_subtitle": "AI performansı gönderdiğin görselin kalitesine bağlıdır:",
+    "visible_info": "Yüklediğin görsellerde bu bilgilerin görünür olduğundan emin ol",
+    "chip_location": "Konum / Mahalle",
+    "chip_price": "Fiyat",
+    "chip_age": "Bina Yaşı",
+    "chip_area": "m² (Net/Brüt)",
+    "chip_description": "Açıklama",
+    "missing_info": "Eksik bilgi içeren görseller yükleme",
     "inspect_title": "Evinizi net görün",
     "inspect_subtitle": "Odaları fotoğraflayarak evinizin güncel kaydını tutun.",
     "capture_title": "Önemli detayları yakalayın",
     "capture_subtitle": "Hasar, tadilat ve dikkat edilmesi gereken noktaları işaretleyin.",
     "report_title": "Her şey tek yerde",
-    "report_subtitle": "Evinizin durumunu takip edin, raporunuzu yanınızda taşıyın."
+    "report_subtitle": "Evinizin durumunu takip edin, raporunuzu yanınızda taşıyın.",
+    "alerts_title": "Piyasayı takip et",
+    "alerts_subtitle": "Fiyat ve ilan hareketlerinde anında bildirim al."
   },
   "home": {
     "subtitle": "Ana sayfa"

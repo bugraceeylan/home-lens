@@ -1,13 +1,13 @@
-enum OnboardingIllustration { inspect, capture, report }
+enum OnboardingPageKind { analysisTips, inspect, capture, report, alerts }
 
 class OnboardingPageData {
   const OnboardingPageData({
+    required this.kind,
     required this.titleKey,
     required this.subtitleKey,
-    required this.illustration,
   });
 
+  final OnboardingPageKind kind;
   final String titleKey;
   final String subtitleKey;
-  final OnboardingIllustration illustration;
 }

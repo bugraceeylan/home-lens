@@ -8,12 +8,12 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: SplashRoute.page, path: '/splash', initial: true),
+    AutoRoute(page: SplashRoute.page, path: '/', initial: true),
     AutoRoute(page: OnboardingRoute.page, path: '/onboarding'),
     AutoRoute(page: AuthRoute.page, path: '/auth'),
     AutoRoute(
       page: MainRoute.page,
-      path: '/',
+      path: '/main',
       children: [
         AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
         AutoRoute(page: ProfileRoute.page, path: 'profile'),

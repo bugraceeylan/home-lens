@@ -6,11 +6,13 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:home_lens/core/di/injection.dart';
 import 'package:home_lens/core/extensions/app_padding_ext.dart';
 import 'package:home_lens/core/router/app_router.gr.dart';
+import 'package:home_lens/features/onboarding/viewmodels/onboarding_page_data.dart';
 import 'package:home_lens/features/onboarding/viewmodels/onboarding_viewmodel.dart';
-import 'package:home_lens/features/onboarding/widgets/onboarding_actions.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_analysis_tips_page.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
+import 'package:home_lens/features/onboarding/widgets/onboarding_header.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_page_content.dart';
-import 'package:home_lens/features/onboarding/widgets/onboarding_page_indicator.dart';
-import 'package:home_lens/features/onboarding/widgets/onboarding_skip_button.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 @RoutePage()
 class OnboardingView extends StatefulWidget {
@@ -54,40 +56,75 @@ class _OnboardingViewState extends State<OnboardingView> {
     );
   }
 
+  Future<void> _onPageSelected(int index) {
+    return _pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            OnboardingSkipButton(onSkip: () => unawaited(_finish())),
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: _viewModel.pages.length,
-                onPageChanged: (index) => _viewModel.currentIndex = index,
-                itemBuilder: (context, index) {
-                  return OnboardingPageContent(page: _viewModel.pages[index]);
-                },
-              ),
+    return _OnboardingScaffold(
+      viewModel: _viewModel,
+      pageController: _pageController,
+      onSkip: () => unawaited(_finish()),
+      onNext: () => unawaited(_onNext()),
+      onPageSelected: (index) => unawaited(_onPageSelected(index)),
+    );
+  }
+}
+
+class _OnboardingScaffold extends StatelessWidget {
+  const _OnboardingScaffold({
+    required this.viewModel,
+    required this.pageController,
+    required this.onSkip,
+    required this.onNext,
+    required this.onPageSelected,
+  });
+
+  final OnboardingViewModel viewModel;
+  final PageController pageController;
+  final VoidCallback onSkip;
+  final VoidCallback onNext;
+  final ValueChanged<int> onPageSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return GlassScaffold(
+      backgroundColor: colorScheme.surface,
+      statusBarStyle: GlassStatusBarStyle.light,
+      extendBody: false,
+      appBar: OnboardingHeader(onSkip: onSkip),
+      bodyOverlays: [
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Observer(
+            builder: (_) => OnboardingGlassBottomBar(
+              pageCount: viewModel.pages.length,
+              currentIndex: viewModel.currentIndex,
+              isLastPage: viewModel.isLastPage,
+              onNext: onNext,
+              onPageChanged: onPageSelected,
             ),
-            Observer(
-              builder: (_) => Column(
-                children: [
-                  OnboardingPageIndicator(
-                    count: _viewModel.pages.length,
-                    currentIndex: _viewModel.currentIndex,
-                  ),
-                  const SizedBox(height: 24),
-                  OnboardingActions(
-                    isLastPage: _viewModel.isLastPage,
-                    onNext: () => unawaited(_onNext()),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ).symmetric(h: 24, v: 8),
+          ),
+        ),
+      ],
+      body: PageView.builder(
+        controller: pageController,
+        itemCount: viewModel.pages.length,
+        onPageChanged: (index) => viewModel.currentIndex = index,
+        itemBuilder: (context, index) {
+          final page = viewModel.pages[index];
+          final child = page.kind == OnboardingPageKind.analysisTips
+              ? const OnboardingAnalysisTipsPage()
+              : OnboardingPageContent(page: page);
+          return child.symmetric(h: 20);
+        },
       ),
     );
   }

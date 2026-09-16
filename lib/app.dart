@@ -16,8 +16,9 @@ class HomeLensApp extends StatelessWidget {
     return MaterialApp.router(
       title: LocaleKeys.appName.tr(),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.dark,
       locale: context.locale,
       supportedLocales: context.supportedLocales,
       localizationsDelegates: context.localizationDelegates,

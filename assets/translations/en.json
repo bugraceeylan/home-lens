@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Home Lens"
+    "name": "Home Lens",
+    "brand": "HomeLens"
   },
   "auth": {
     "email": "Email",
@@ -17,14 +18,35 @@
   },
   "onboarding": {
     "skip": "Skip",
-    "next": "Next",
+    "next": "Continue",
     "get_started": "Get started",
+    "listing_image": "Listing image",
+    "live_scan": "Live scan",
+    "full_frame_visible": "Full frame — all details visible",
+    "mock_living_room": "LIVING • 28 m²",
+    "mock_price": "₺ 4,850,000",
+    "mock_bedroom": "BEDROOM • 16 m²",
+    "mock_kitchen": "KITCHEN & BALCONY",
+    "mock_building": "Building age: 3 | Kadikoy",
+    "tips_badge": "ANALYSIS TIPS",
+    "tips_title": "For better results, ",
+    "tips_title_accent": "pay attention.",
+    "tips_subtitle": "AI performance depends on the quality of the image you send:",
+    "visible_info": "Make sure these details are visible in the images you upload",
+    "chip_location": "Location / Neighborhood",
+    "chip_price": "Price",
+    "chip_age": "Building age",
+    "chip_area": "m² (net/gross)",
+    "chip_description": "Description",
+    "missing_info": "Don't upload images with missing information",
     "inspect_title": "See your home clearly",
     "inspect_subtitle": "Photograph rooms to keep a current record of your home.",
     "capture_title": "Capture what matters",
     "capture_subtitle": "Mark damage, renovations, and details that need attention.",
     "report_title": "Keep everything in one place",
-    "report_subtitle": "Track your home’s condition and carry the report with you."
+    "report_subtitle": "Track your home's condition and carry the report with you.",
+    "alerts_title": "Stay on the market",
+    "alerts_subtitle": "Get notified when prices and listings move."
   },
   "home": {
     "subtitle": "Home"
