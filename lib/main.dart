@@ -17,11 +17,7 @@ Future<void> main() async {
     LiquidGlassWidgets.wrap(
       adaptiveQuality: true,
       brightnessResolver: Theme.maybeBrightnessOf,
-      theme: GlassThemeData.simple(
-        blur: 12,
-        thickness: 25,
-        quality: GlassQuality.standard,
-      ),
+      theme: GlassThemeData.simple(blur: 12, thickness: 25),
       child: EasyLocalization(
         supportedLocales: AppLocales.supported,
         path: AppLocales.path,

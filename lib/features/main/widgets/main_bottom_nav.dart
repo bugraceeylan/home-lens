@@ -13,7 +13,15 @@ class MainBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onSelect;
 
-  static const double reservedHeight = 148;
+  static const double reservedHeight = 96;
+
+  static const _barGlass = LiquidGlassSettings(
+    glassColor: Color.fromRGBO(255, 255, 255, 0.08),
+    thickness: 30,
+    blur: 3,
+    refractiveIndex: 1.59,
+    chromaticAberration: 0.3,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +30,8 @@ class MainBottomNav extends StatelessWidget {
     return GlassTabBar.bottom(
       selectedIndex: currentIndex,
       onTabSelected: onSelect,
+      quality: GlassQuality.premium,
+      settings: _barGlass,
       selectedIconColor: colorScheme.primaryContainer,
       selectedLabelColor: colorScheme.primaryContainer,
       unselectedIconColor: colorScheme.onSurfaceVariant,
