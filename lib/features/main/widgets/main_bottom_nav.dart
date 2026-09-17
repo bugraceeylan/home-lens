@@ -13,8 +13,6 @@ class MainBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onSelect;
 
-  static const double reservedHeight = 96;
-
   static const _barGlass = LiquidGlassSettings(
     glassColor: Color.fromRGBO(255, 255, 255, 0.08),
     thickness: 30,
@@ -37,7 +35,7 @@ class MainBottomNav extends StatelessWidget {
       unselectedIconColor: colorScheme.onSurfaceVariant,
       unselectedLabelColor: colorScheme.onSurfaceVariant,
       textStyle: const TextStyle(
-        fontSize: 10,
+        fontSize: 12,
         height: 1,
         letterSpacing: 0,
         inherit: false,

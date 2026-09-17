@@ -51,7 +51,7 @@ class _HomeViewState extends State<HomeView> {
             20,
             MainHeader.contentTopInset(context) + 8,
             20,
-            MainBottomNav.reservedHeight,
+            24,
           ),
           children: [
             HomeGreeting(
