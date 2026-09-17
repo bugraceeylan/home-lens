@@ -13,6 +13,17 @@ class MainBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onSelect;
 
+  static const double _barHeight = 64;
+  static const double _verticalPadding = 20;
+  static const double _extraClearance = 16;
+
+  static double contentBottomInset(BuildContext context) {
+    return _barHeight +
+        _verticalPadding * 2 +
+        _extraClearance +
+        MediaQuery.paddingOf(context).bottom;
+  }
+
   static const _barGlass = LiquidGlassSettings(
     glassColor: Color.fromRGBO(255, 255, 255, 0.08),
     thickness: 30,

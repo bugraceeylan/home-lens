@@ -25,7 +25,10 @@ class HomeLensApp extends StatelessWidget {
       routerConfig: _router.config(),
       builder: (context, child) {
         DeviceConfig().init(context);
-        return child ?? const SizedBox.shrink();
+        return Material(
+          type: MaterialType.transparency,
+          child: child ?? const SizedBox.shrink(),
+        );
       },
     );
   }
