@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:home_lens/core/router/app_router.dart';
+import 'package:home_lens/features/analyze/viewmodels/analyze_viewmodel.dart';
 import 'package:home_lens/features/auth/viewmodels/auth_viewmodel.dart';
 import 'package:home_lens/features/home/viewmodels/home_viewmodel.dart';
 import 'package:home_lens/features/main/viewmodels/main_viewmodel.dart';
@@ -17,5 +18,6 @@ Future<void> configureDependencies() async {
     ..registerFactory<AuthViewModel>(AuthViewModel.new)
     ..registerFactory<MainViewModel>(MainViewModel.new)
     ..registerFactory<HomeViewModel>(HomeViewModel.new)
+    ..registerFactory<AnalyzeViewModel>(AnalyzeViewModel.new)
     ..registerFactory<ProfileViewModel>(ProfileViewModel.new);
 }
