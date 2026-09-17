@@ -22,5 +22,7 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: ProfileRoute.page, path: 'profile'),
       ],
     ),
+    AutoRoute(page: AnalyzeReportRoute.page, path: '/analyze-report'),
+    AutoRoute(page: AnalyzeAfadRoute.page, path: '/analyze-afad'),
   ];
 }

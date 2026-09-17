@@ -123,11 +123,6 @@ class _ReportTopicList extends StatelessWidget {
       subtitleKey: LocaleKeys.onboardingReportContentsLegalSubtitle,
     ),
     _ReportTopicData(
-      iconAsset: AppConstants.iconMarket,
-      titleKey: LocaleKeys.onboardingReportContentsMarketTitle,
-      subtitleKey: LocaleKeys.onboardingReportContentsMarketSubtitle,
-    ),
-    _ReportTopicData(
       iconAsset: AppConstants.iconDescription,
       titleKey: LocaleKeys.onboardingReportContentsProsTitle,
       subtitleKey: LocaleKeys.onboardingReportContentsProsSubtitle,

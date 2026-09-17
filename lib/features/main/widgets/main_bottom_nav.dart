@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:home_lens/core/l10n/locale_keys.dart';
+import 'package:home_lens/core/theme/app_glass.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class MainBottomNav extends StatelessWidget {
@@ -24,14 +25,6 @@ class MainBottomNav extends StatelessWidget {
         MediaQuery.paddingOf(context).bottom;
   }
 
-  static const _barGlass = LiquidGlassSettings(
-    glassColor: Color.fromRGBO(255, 255, 255, 0.08),
-    thickness: 30,
-    blur: 3,
-    refractiveIndex: 1.59,
-    chromaticAberration: 0.3,
-  );
-
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -40,7 +33,7 @@ class MainBottomNav extends StatelessWidget {
       selectedIndex: currentIndex,
       onTabSelected: onSelect,
       quality: GlassQuality.premium,
-      settings: _barGlass,
+      settings: AppGlass.settings,
       selectedIconColor: colorScheme.primaryContainer,
       selectedLabelColor: colorScheme.primaryContainer,
       unselectedIconColor: colorScheme.onSurfaceVariant,

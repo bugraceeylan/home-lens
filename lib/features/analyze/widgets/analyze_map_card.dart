@@ -4,16 +4,9 @@ import 'package:home_lens/core/l10n/locale_keys.dart';
 import 'package:home_lens/core/widgets/custom_container.dart';
 
 class AnalyzeMapCard extends StatelessWidget {
-  const AnalyzeMapCard({
-    required this.locationKey,
-    required this.onUpload,
-    required this.onSelectLocation,
-    super.key,
-  });
+  const AnalyzeMapCard({required this.onUpload, super.key});
 
-  final String locationKey;
   final VoidCallback onUpload;
-  final VoidCallback onSelectLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +29,7 @@ class AnalyzeMapCard extends StatelessWidget {
           const SizedBox(height: 12),
           _MapDropzone(onUpload: onUpload),
           const SizedBox(height: 12),
-          _MapGuide(
-            locationKey: locationKey,
-            onSelectLocation: onSelectLocation,
-          ),
+          const _MapGuide(),
         ],
       ),
     );
@@ -207,10 +197,7 @@ class _MapDropzone extends StatelessWidget {
 }
 
 class _MapGuide extends StatelessWidget {
-  const _MapGuide({required this.locationKey, required this.onSelectLocation});
-
-  final String locationKey;
-  final VoidCallback onSelectLocation;
+  const _MapGuide();
 
   @override
   Widget build(BuildContext context) {
@@ -225,18 +212,13 @@ class _MapGuide extends StatelessWidget {
       border: Border.all(
         color: colorScheme.outlineVariant.withValues(alpha: 0.3),
       ),
-      child: Column(
+      child: const Column(
         children: [
-          const _GuideTitle(),
-          const SizedBox(height: 8),
-          const _GuideBody(),
-          const SizedBox(height: 10),
-          const _MapExample(),
-          const SizedBox(height: 10),
-          _LocationRow(
-            locationKey: locationKey,
-            onSelectLocation: onSelectLocation,
-          ),
+          _GuideTitle(),
+          SizedBox(height: 8),
+          _GuideBody(),
+          SizedBox(height: 10),
+          _MapExample(),
         ],
       ),
     );
@@ -444,86 +426,6 @@ class _GuideCheck extends StatelessWidget {
               color: color,
               fontSize: 10,
               fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LocationRow extends StatelessWidget {
-  const _LocationRow({
-    required this.locationKey,
-    required this.onSelectLocation,
-  });
-
-  final String locationKey;
-  final VoidCallback onSelectLocation;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return CustomContainer(
-      width: null,
-      height: null,
-      color: Colors.transparent,
-      padding: const EdgeInsets.only(top: 6),
-      border: Border(
-        top: BorderSide(
-          color: colorScheme.outlineVariant.withValues(alpha: 0.2),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              LocaleKeys.analyzeMapOrSelect.tr(),
-              style: textTheme.labelSmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-                fontSize: 11,
-              ),
-            ),
-          ),
-          Flexible(
-            child: CustomContainer(
-              width: null,
-              height: null,
-              color: colorScheme.surfaceContainer,
-              borderRadius: 8,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              border: Border.all(
-                color: colorScheme.outlineVariant.withValues(alpha: 0.4),
-              ),
-              onTap: onSelectLocation,
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.edit_location_alt_outlined,
-                    size: 14,
-                    color: colorScheme.primaryContainer,
-                  ),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(
-                      locationKey.tr(),
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.primary,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    Icons.expand_more,
-                    size: 12,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ],
-              ),
             ),
           ),
         ],

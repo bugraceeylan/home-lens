@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:home_lens/core/extensions/app_padding_ext.dart';
 import 'package:home_lens/core/l10n/locale_keys.dart';
+import 'package:home_lens/core/theme/app_glass.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class MainHeader extends StatelessWidget implements PreferredSizeWidget {
@@ -16,22 +17,14 @@ class MainHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onNotifications;
   final VoidCallback onProfile;
 
-  static const double toolbarHeight = 44;
-
-  static const _barGlass = LiquidGlassSettings(
-    glassColor: Color.fromRGBO(255, 255, 255, 0.08),
-    thickness: 30,
-    blur: 3,
-    refractiveIndex: 1.59,
-    chromaticAberration: 0.3,
-  );
+  static const double toolbarHeight = AppGlass.toolbarHeight;
 
   static double contentTopInset(BuildContext context) {
-    return MediaQuery.paddingOf(context).top + toolbarHeight;
+    return AppGlass.contentTopInset(context);
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(toolbarHeight);
+  Size get preferredSize => const Size.fromHeight(AppGlass.toolbarHeight);
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +32,11 @@ class MainHeader extends StatelessWidget implements PreferredSizeWidget {
 
     return GlassAppBar(
       centerTitle: false,
-      buttonSettings: _barGlass,
+      buttonSettings: AppGlass.settings,
       leading: GlassButton.custom(
-        height: 40,
-        shape: const LiquidRoundedSuperellipse(borderRadius: 20),
-        stretch: 0.15,
+        height: AppGlass.buttonSize,
+        shape: AppGlass.buttonShape,
+        stretch: AppGlass.buttonStretch,
         quality: GlassQuality.premium,
         label: titleKey.tr(),
         onTap: () {},
@@ -76,22 +69,22 @@ class MainHeader extends StatelessWidget implements PreferredSizeWidget {
         GlassButton(
           icon: const Icon(Icons.notifications_outlined),
           label: LocaleKeys.homeNotifications.tr(),
-          width: 40,
-          height: 40,
+          width: AppGlass.buttonSize,
+          height: AppGlass.buttonSize,
           iconSize: 20,
           iconColor: colorScheme.onSurface,
-          stretch: 0.15,
+          stretch: AppGlass.buttonStretch,
           quality: GlassQuality.premium,
           onTap: onNotifications,
         ),
         GlassButton(
           icon: const Icon(Icons.person),
           label: LocaleKeys.mainProfile.tr(),
-          width: 40,
-          height: 40,
+          width: AppGlass.buttonSize,
+          height: AppGlass.buttonSize,
           iconSize: 20,
           iconColor: colorScheme.onSurface,
-          stretch: 0.15,
+          stretch: AppGlass.buttonStretch,
           quality: GlassQuality.premium,
           onTap: onProfile,
         ),

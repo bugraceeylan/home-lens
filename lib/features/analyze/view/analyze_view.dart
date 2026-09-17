@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:home_lens/core/di/injection.dart';
+import 'package:home_lens/core/router/app_router.gr.dart';
 import 'package:home_lens/features/analyze/viewmodels/analyze_viewmodel.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_advisor_card.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_cta_button.dart';
@@ -12,11 +13,13 @@ import 'package:home_lens/features/analyze/widgets/analyze_hero.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_input_header.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_map_card.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_mode_tabs.dart';
+import 'package:home_lens/features/analyze/widgets/analyze_progress_body.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_recommended.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_telemetry.dart';
 import 'package:home_lens/features/analyze/widgets/analyze_upload_cards.dart';
 import 'package:home_lens/features/main/widgets/main_bottom_nav.dart';
 import 'package:home_lens/features/main/widgets/main_header.dart';
+import 'package:mobx/mobx.dart';
 
 @RoutePage()
 class AnalyzeView extends StatefulWidget {
@@ -28,12 +31,31 @@ class AnalyzeView extends StatefulWidget {
 
 class _AnalyzeViewState extends State<AnalyzeView> {
   late final AnalyzeViewModel _viewModel;
+  late final ReactionDisposer _reportDisposer;
 
   @override
   void initState() {
     super.initState();
     _viewModel = getIt<AnalyzeViewModel>();
     unawaited(_viewModel.initialize());
+    _reportDisposer = reaction<bool>((_) => _viewModel.isReportReady, (ready) {
+      if (!ready || !mounted) {
+        return;
+      }
+      unawaited(_openReport());
+    });
+  }
+
+  Future<void> _openReport() async {
+    unawaited(context.router.push(const AnalyzeReportRoute()));
+    _viewModel.onReportOpened();
+  }
+
+  @override
+  void dispose() {
+    _reportDisposer();
+    _viewModel.dispose();
+    super.dispose();
   }
 
   @override
@@ -42,6 +64,15 @@ class _AnalyzeViewState extends State<AnalyzeView> {
       builder: (_) {
         if (_viewModel.hasError) {
           return Center(child: Text(_viewModel.errorMessage?.tr() ?? ''));
+        }
+        if (_viewModel.isAnalyzing) {
+          return AnalyzeProgressBody(
+            progressPercent: _viewModel.progressPercent,
+            stageIndex: _viewModel.stageDisplayIndex,
+            stageTotal: _viewModel.steps.length,
+            steps: _viewModel.steps,
+            etaKey: _viewModel.etaKey,
+          );
         }
         return ListView(
           physics: const AlwaysScrollableScrollPhysics(
@@ -67,11 +98,7 @@ class _AnalyzeViewState extends State<AnalyzeView> {
               onPickPhotos: _viewModel.pickPhotos,
             ),
             const SizedBox(height: 8),
-            AnalyzeMapCard(
-              locationKey: _viewModel.locationKey,
-              onUpload: _viewModel.uploadMapScreenshot,
-              onSelectLocation: _viewModel.selectLocation,
-            ),
+            AnalyzeMapCard(onUpload: _viewModel.uploadMapScreenshot),
             const SizedBox(height: 8),
             const AnalyzeRecommended(),
             const SizedBox(height: 24),
