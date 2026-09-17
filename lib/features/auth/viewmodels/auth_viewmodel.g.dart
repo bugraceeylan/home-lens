@@ -53,15 +53,15 @@ mixin _$AuthViewModel on _AuthViewModel, Store {
     });
   }
 
-  late final _$loginAsyncAction = AsyncAction(
-    '_AuthViewModel.login',
+  late final _$continueWithoutPasswordAsyncAction = AsyncAction(
+    '_AuthViewModel.continueWithoutPassword',
     context: context,
   );
 
   @override
-  Future<bool> login({required String email, required String password}) {
-    return _$loginAsyncAction.run(
-      () => super.login(email: email, password: password),
+  Future<bool> continueWithoutPassword() {
+    return _$continueWithoutPasswordAsyncAction.run(
+      () => super.continueWithoutPassword(),
     );
   }
 

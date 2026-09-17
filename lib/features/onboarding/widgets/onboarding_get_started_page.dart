@@ -4,32 +4,98 @@ import 'package:home_lens/core/constants/app_constants.dart';
 import 'package:home_lens/core/extensions/size_config_ext.dart';
 import 'package:home_lens/core/l10n/locale_keys.dart';
 import 'package:home_lens/core/widgets/custom_container.dart';
+import 'package:home_lens/features/auth/widgets/auth_provider_buttons.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_credit_option_card.dart';
 import 'package:home_lens/features/onboarding/widgets/onboarding_glass_bottom_bar.dart';
 
 class OnboardingGetStartedPage extends StatelessWidget {
-  const OnboardingGetStartedPage({super.key});
+  const OnboardingGetStartedPage({
+    required this.onStart,
+    required this.onGoogleSignIn,
+    required this.onAppleSignIn,
+    required this.onGuest,
+    super.key,
+  });
+
+  final VoidCallback onStart;
+  final VoidCallback onGoogleSignIn;
+  final VoidCallback onAppleSignIn;
+  final VoidCallback onGuest;
 
   @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      physics: AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-      padding: EdgeInsets.only(
-        bottom: OnboardingGlassBottomBar.lastPageReservedHeight,
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(
+        parent: BouncingScrollPhysics(),
+      ),
+      padding: const EdgeInsets.only(
+        bottom: OnboardingGlassBottomBar.indicatorReservedHeight,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _AdvisorHero(),
-          SizedBox(height: 24),
-          Align(alignment: Alignment.centerLeft, child: _GetStartedBadge()),
-          SizedBox(height: 16),
-          _GetStartedHeading(),
-          SizedBox(height: 12),
-          _GetStartedSubtitle(),
-          SizedBox(height: 16),
-          _CreditOptions(),
-          SizedBox(height: 16),
+          const _AdvisorHero(),
+          const SizedBox(height: 24),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: _GetStartedBadge(),
+          ),
+          const SizedBox(height: 16),
+          const _GetStartedHeading(),
+          const SizedBox(height: 12),
+          const _GetStartedSubtitle(),
+          const SizedBox(height: 16),
+          const _CreditOptions(),
+          const SizedBox(height: 24),
+          _StartButton(onTap: onStart),
+          const SizedBox(height: 12),
+          AuthProviderButtons(
+            onGoogle: onGoogleSignIn,
+            onApple: onAppleSignIn,
+            onGuest: onGuest,
+          ),
+          const SizedBox(height: 16),
+        ],
+      ),
+    );
+  }
+}
+
+class _StartButton extends StatelessWidget {
+  const _StartButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return CustomContainer(
+      width: null,
+      height: 0.061,
+      color: colorScheme.primaryContainer,
+      borderRadius: 16,
+      onTap: onTap,
+      alignment: Alignment.center,
+      customBoxShadow: [
+        BoxShadow(
+          color: colorScheme.primaryContainer.withValues(alpha: 0.4),
+          blurRadius: 24,
+        ),
+      ],
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            LocaleKeys.onboardingGetStarted.tr(),
+            style: textTheme.labelLarge?.copyWith(
+              color: colorScheme.onPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Icon(Icons.arrow_forward, size: 20, color: colorScheme.onPrimary),
         ],
       ),
     );

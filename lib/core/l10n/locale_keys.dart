@@ -2,10 +2,11 @@ abstract final class LocaleKeys {
   static const appName = 'app.name';
   static const appBrand = 'app.brand';
 
-  static const authEmail = 'auth.email';
-  static const authPassword = 'auth.password';
-  static const authLogin = 'auth.login';
-  static const authEmailPasswordRequired = 'auth.email_password_required';
+  static const authRegisterTitle = 'auth.register_title';
+  static const authSignIn = 'auth.sign_in';
+  static const authGoogleSignIn = 'auth.google_sign_in';
+  static const authAppleSignIn = 'auth.apple_sign_in';
+  static const authGuestSignIn = 'auth.guest_sign_in';
 
   static const mainHome = 'main.home';
   static const mainProfile = 'main.profile';
@@ -15,7 +16,6 @@ abstract final class LocaleKeys {
   static const onboardingSkip = 'onboarding.skip';
   static const onboardingNext = 'onboarding.next';
   static const onboardingGetStarted = 'onboarding.get_started';
-  static const onboardingGoogleSignIn = 'onboarding.google_sign_in';
   static const onboardingCredit = 'onboarding.credit';
   static const onboardingListingImage = 'onboarding.listing_image';
   static const onboardingLiveScan = 'onboarding.live_scan';

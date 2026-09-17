@@ -1,5 +1,4 @@
 import 'package:home_lens/core/error/map_error_to_message.dart';
-import 'package:home_lens/core/l10n/locale_keys.dart';
 import 'package:mobx/mobx.dart';
 
 part 'auth_viewmodel.g.dart';
@@ -16,16 +15,13 @@ abstract class _AuthViewModel with Store {
   @computed
   bool get hasError => errorMessage != null;
 
+  /// Stub for Google, Apple, and guest until Firebase Auth exists.
   @action
-  Future<bool> login({required String email, required String password}) async {
+  Future<bool> continueWithoutPassword() async {
     isLoading = true;
     errorMessage = null;
 
     try {
-      if (email.trim().isEmpty || password.isEmpty) {
-        errorMessage = LocaleKeys.authEmailPasswordRequired;
-        return false;
-      }
       return true;
     } on Object catch (error) {
       errorMessage = mapErrorToMessage(error);

@@ -4,10 +4,11 @@
     "brand": "HomeLens"
   },
   "auth": {
-    "email": "Email",
-    "password": "Password",
-    "login": "Log in",
-    "email_password_required": "Email and password are required."
+    "register_title": "Create an account",
+    "sign_in": "Sign in",
+    "google_sign_in": "Continue with Google",
+    "apple_sign_in": "Continue with Apple",
+    "guest_sign_in": "Continue as guest"
   },
   "main": {
     "home": "Home",
@@ -20,7 +21,6 @@
     "skip": "Skip",
     "next": "Continue",
     "get_started": "Start now",
-    "google_sign_in": "Continue with Google",
     "credit": "1 credit",
     "listing_image": "Listing image",
     "live_scan": "Live scan",

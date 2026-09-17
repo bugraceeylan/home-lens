@@ -11,6 +11,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: SplashRoute.page, path: '/', initial: true),
     AutoRoute(page: OnboardingRoute.page, path: '/onboarding'),
     AutoRoute(page: AuthRoute.page, path: '/auth'),
+    AutoRoute(page: RegisterRoute.page, path: '/register'),
     AutoRoute(
       page: MainRoute.page,
       path: '/main',

@@ -42,15 +42,15 @@ class _OnboardingViewState extends State<OnboardingView> {
     super.dispose();
   }
 
-  Future<void> _finish() async {
+  Future<void> _finishTo(PageRouteInfo route) async {
     final didComplete = await _viewModel.complete();
     if (!didComplete || !mounted) return;
-    await context.router.replaceAll([const AuthRoute()]);
+    await context.router.replaceAll([route]);
   }
 
   Future<void> _onNext() async {
     if (_viewModel.isLastPage) {
-      await _finish();
+      await _finishTo(const RegisterRoute());
       return;
     }
     await _pageController.nextPage(
@@ -72,8 +72,10 @@ class _OnboardingViewState extends State<OnboardingView> {
     return _OnboardingScaffold(
       viewModel: _viewModel,
       pageController: _pageController,
-      onSkip: () => unawaited(_finish()),
+      onSkip: () => unawaited(_finishTo(const AuthRoute())),
       onNext: () => unawaited(_onNext()),
+      onRegister: () => unawaited(_finishTo(const RegisterRoute())),
+      onProvider: () => unawaited(_finishTo(const MainRoute())),
       onPageSelected: (index) => unawaited(_onPageSelected(index)),
     );
   }
@@ -85,6 +87,8 @@ class _OnboardingScaffold extends StatelessWidget {
     required this.pageController,
     required this.onSkip,
     required this.onNext,
+    required this.onRegister,
+    required this.onProvider,
     required this.onPageSelected,
   });
 
@@ -92,6 +96,8 @@ class _OnboardingScaffold extends StatelessWidget {
   final PageController pageController;
   final VoidCallback onSkip;
   final VoidCallback onNext;
+  final VoidCallback onRegister;
+  final VoidCallback onProvider;
   final ValueChanged<int> onPageSelected;
 
   @override
@@ -113,7 +119,6 @@ class _OnboardingScaffold extends StatelessWidget {
               currentIndex: viewModel.currentIndex,
               isLastPage: viewModel.isLastPage,
               onNext: onNext,
-              onGoogleSignIn: onSkip,
               onPageChanged: onPageSelected,
             ),
           ),
@@ -132,7 +137,12 @@ class _OnboardingScaffold extends StatelessWidget {
             OnboardingPageKind.reportContents =>
               const OnboardingReportContentsPage(),
             OnboardingPageKind.market => const OnboardingMarketPage(),
-            OnboardingPageKind.getStarted => const OnboardingGetStartedPage(),
+            OnboardingPageKind.getStarted => OnboardingGetStartedPage(
+              onStart: onRegister,
+              onGoogleSignIn: onProvider,
+              onAppleSignIn: onProvider,
+              onGuest: onProvider,
+            ),
           };
           return child.symmetric(h: 20);
         },

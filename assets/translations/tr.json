@@ -4,10 +4,11 @@
     "brand": "HomeLens"
   },
   "auth": {
-    "email": "E-posta",
-    "password": "Şifre",
-    "login": "Giriş yap",
-    "email_password_required": "E-posta ve şifre gerekli."
+    "register_title": "Hesap oluştur",
+    "sign_in": "Oturum aç",
+    "google_sign_in": "Google ile Giriş Yap | Kayıt Ol",
+    "apple_sign_in": "Apple ile Giriş Yap | Kayıt Ol",
+    "guest_sign_in": "Misafir girişi"
   },
   "main": {
     "home": "Ana Sayfa",
@@ -20,7 +21,6 @@
     "skip": "Atla",
     "next": "Devam Et",
     "get_started": "Hemen Başla",
-    "google_sign_in": "Google ile Giriş Yap",
     "credit": "1 Kredi",
     "listing_image": "İlan Görseli",
     "live_scan": "Canlı Tarama",

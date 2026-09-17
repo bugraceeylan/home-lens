@@ -1,11 +1,13 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:home_lens/core/di/injection.dart';
-import 'package:home_lens/core/extensions/app_padding_ext.dart';
+import 'package:home_lens/core/l10n/locale_keys.dart';
 import 'package:home_lens/core/router/app_router.gr.dart';
 import 'package:home_lens/features/auth/viewmodels/auth_viewmodel.dart';
-import 'package:home_lens/features/auth/widgets/auth_form.dart';
+import 'package:home_lens/features/auth/widgets/auth_options_body.dart';
 
 @RoutePage()
 class AuthView extends StatefulWidget {
@@ -17,30 +19,16 @@ class AuthView extends StatefulWidget {
 
 class _AuthViewState extends State<AuthView> {
   late final AuthViewModel _viewModel;
-  late final TextEditingController _emailController;
-  late final TextEditingController _passwordController;
 
   @override
   void initState() {
     super.initState();
     _viewModel = getIt<AuthViewModel>();
-    _emailController = TextEditingController();
-    _passwordController = TextEditingController();
   }
 
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _onSubmit() async {
-    final didLogin = await _viewModel.login(
-      email: _emailController.text,
-      password: _passwordController.text,
-    );
-    if (!didLogin || !mounted) return;
+  Future<void> _onProvider() async {
+    final didContinue = await _viewModel.continueWithoutPassword();
+    if (!didContinue || !mounted) return;
     await context.router.replaceAll([const MainRoute()]);
   }
 
@@ -49,13 +37,14 @@ class _AuthViewState extends State<AuthView> {
     return Scaffold(
       body: SafeArea(
         child: Observer(
-          builder: (_) => AuthForm(
-            emailController: _emailController,
-            passwordController: _passwordController,
+          builder: (_) => AuthOptionsBody(
+            titleKey: LocaleKeys.authSignIn,
             isLoading: _viewModel.isLoading,
             errorMessage: _viewModel.errorMessage,
-            onSubmit: _onSubmit,
-          ).symmetric(h: 24),
+            onGoogle: () => unawaited(_onProvider()),
+            onApple: () => unawaited(_onProvider()),
+            onGuest: () => unawaited(_onProvider()),
+          ),
         ),
       ),
     );
