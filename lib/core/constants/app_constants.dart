@@ -13,5 +13,11 @@ abstract final class AppConstants {
   static const String iconDescription = 'assets/icons/description.svg';
   static const String iconPostAdd = 'assets/icons/post_add.svg';
   static const String iconChevronRight = 'assets/icons/chevron_right.svg';
+  static const String homeAnalysisModaAsset =
+      'assets/images/home_analysis_moda.jpg';
+  static const String homeAnalysisBesiktasAsset =
+      'assets/images/home_analysis_besiktas.jpg';
+  static const String homeAnalysisAcibademAsset =
+      'assets/images/home_analysis_acibadem.jpg';
   static const Duration splashMinDuration = Duration(milliseconds: 1600);
 }

@@ -53,24 +53,6 @@ mixin _$HomeViewModel on _HomeViewModel, Store {
     });
   }
 
-  late final _$subtitleKeyAtom = Atom(
-    name: '_HomeViewModel.subtitleKey',
-    context: context,
-  );
-
-  @override
-  String get subtitleKey {
-    _$subtitleKeyAtom.reportRead();
-    return super.subtitleKey;
-  }
-
-  @override
-  set subtitleKey(String value) {
-    _$subtitleKeyAtom.reportWrite(value, super.subtitleKey, () {
-      super.subtitleKey = value;
-    });
-  }
-
   late final _$initializeAsyncAction = AsyncAction(
     '_HomeViewModel.initialize',
     context: context,
@@ -86,7 +68,6 @@ mixin _$HomeViewModel on _HomeViewModel, Store {
     return '''
 isLoading: ${isLoading},
 errorMessage: ${errorMessage},
-subtitleKey: ${subtitleKey},
 hasError: ${hasError}
     ''';
   }

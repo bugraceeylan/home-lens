@@ -8,6 +8,8 @@ class MainViewModel = _MainViewModel with _$MainViewModel;
 abstract class _MainViewModel with Store {
   static const List<String> tabTitleKeys = [
     LocaleKeys.mainHome,
+    LocaleKeys.mainAnalyze,
+    LocaleKeys.mainHistory,
     LocaleKeys.mainProfile,
   ];
 

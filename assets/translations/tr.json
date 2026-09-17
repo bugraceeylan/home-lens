@@ -12,6 +12,8 @@
   },
   "main": {
     "home": "Ana Sayfa",
+    "analyze": "Analiz Et",
+    "history": "Geçmişim",
     "profile": "Profil"
   },
   "splash": {
@@ -111,7 +113,55 @@
     "get_started_quake_subtitle": "Resmi jeolojik veriler & bina risk puanı"
   },
   "home": {
-    "subtitle": "Ana sayfa"
+    "hello": "Merhaba,",
+    "credits_left": "{count} Kredi Kaldı",
+    "user_name": "Ahmet",
+    "plan_free": "Ücretsiz",
+    "notifications": "Bildirimler",
+    "quick_actions": "Hızlı İşlemler",
+    "ai_active": "AI Aktif",
+    "new_analysis": "Yeni Ev Analizi",
+    "new_analysis_subtitle": "Ekran görüntüsü tara",
+    "afad_query": "AFAD Zemin Sorgu",
+    "afad_query_subtitle": "Bölgesel fay ve zemin ivmesi",
+    "afad_version": "AFAD v4.2",
+    "how_to_analyze": "Nasıl Analiz Yapılır?",
+    "ocr_insight": "OCR Görüşü",
+    "accurate_ai": "En Doğru AI Analizi İçin:",
+    "three_params": "3 Ana Parametre",
+    "param_price_value": "3+1 Moda, 12.500.000 TL",
+    "param_price_label": "Fiyat & Konum",
+    "param_age_value": "Bina Yaşı: 2018 (6 Yaş)",
+    "param_age_label": "Bina Yaşı",
+    "param_area_value": "120 m² Brüt / 100 m² Net",
+    "param_area_label": "m² Alanı",
+    "chip_price_district": "Fiyat & Mahalle",
+    "chip_age": "Bina Yaşı",
+    "chip_area": "m² Bilgisi",
+    "guide_footnote": "İlan ekran görüntüsünü alırken bu bilgilerin görünür olduğundan emin olun. AI motorumuz metadatayı otomatik eşler.",
+    "recent_analyses": "Son Analizlerim",
+    "see_all": "Tümü",
+    "analysis_moda_title": "Kadıköy Moda 3+1",
+    "analysis_moda_price": "12.500.000 TL",
+    "analysis_moda_status": "85/100 Güvenli",
+    "analysis_moda_time": "2 saat önce",
+    "analysis_besiktas_title": "Beşiktaş 2+1",
+    "analysis_besiktas_price": "8.200.000 TL",
+    "analysis_besiktas_status": "Yapı Yaşı Riski",
+    "analysis_besiktas_time": "Dün 16:40",
+    "analysis_acibadem_title": "Üsküdar Acıbadem 3+1",
+    "analysis_acibadem_price": "15.800.000 TL",
+    "analysis_acibadem_status": "92/100 Kaya Zemin",
+    "analysis_acibadem_time": "3 gün önce",
+    "seismic_network": "Sismik İstasyon Ağı",
+    "seismic_sync": "Kandilli & AFAD Canlı Senkron",
+    "seismic_online": "ONLINE"
+  },
+  "analyze": {
+    "placeholder": "Analiz akışı yakında eklenecek."
+  },
+  "history": {
+    "placeholder": "Geçmiş analizlerin burada listelenecek."
   },
   "profile": {
     "guest_name": "Kullanıcı",

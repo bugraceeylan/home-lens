@@ -9,6 +9,8 @@ abstract final class LocaleKeys {
   static const authGuestSignIn = 'auth.guest_sign_in';
 
   static const mainHome = 'main.home';
+  static const mainAnalyze = 'main.analyze';
+  static const mainHistory = 'main.history';
   static const mainProfile = 'main.profile';
 
   static const splashRetry = 'splash.retry';
@@ -146,7 +148,52 @@ abstract final class LocaleKeys {
   static const onboardingGetStartedQuakeSubtitle =
       'onboarding.get_started_quake_subtitle';
 
-  static const homeSubtitle = 'home.subtitle';
+  static const homeHello = 'home.hello';
+  static const homeCreditsLeft = 'home.credits_left';
+  static const homeUserName = 'home.user_name';
+  static const homePlanFree = 'home.plan_free';
+  static const homeNotifications = 'home.notifications';
+  static const homeQuickActions = 'home.quick_actions';
+  static const homeAiActive = 'home.ai_active';
+  static const homeNewAnalysis = 'home.new_analysis';
+  static const homeNewAnalysisSubtitle = 'home.new_analysis_subtitle';
+  static const homeAfadQuery = 'home.afad_query';
+  static const homeAfadQuerySubtitle = 'home.afad_query_subtitle';
+  static const homeAfadVersion = 'home.afad_version';
+  static const homeHowToAnalyze = 'home.how_to_analyze';
+  static const homeOcrInsight = 'home.ocr_insight';
+  static const homeAccurateAi = 'home.accurate_ai';
+  static const homeThreeParams = 'home.three_params';
+  static const homeParamPriceValue = 'home.param_price_value';
+  static const homeParamPriceLabel = 'home.param_price_label';
+  static const homeParamAgeValue = 'home.param_age_value';
+  static const homeParamAgeLabel = 'home.param_age_label';
+  static const homeParamAreaValue = 'home.param_area_value';
+  static const homeParamAreaLabel = 'home.param_area_label';
+  static const homeChipPriceDistrict = 'home.chip_price_district';
+  static const homeChipAge = 'home.chip_age';
+  static const homeChipArea = 'home.chip_area';
+  static const homeGuideFootnote = 'home.guide_footnote';
+  static const homeRecentAnalyses = 'home.recent_analyses';
+  static const homeSeeAll = 'home.see_all';
+  static const homeAnalysisModaTitle = 'home.analysis_moda_title';
+  static const homeAnalysisModaPrice = 'home.analysis_moda_price';
+  static const homeAnalysisModaStatus = 'home.analysis_moda_status';
+  static const homeAnalysisModaTime = 'home.analysis_moda_time';
+  static const homeAnalysisBesiktasTitle = 'home.analysis_besiktas_title';
+  static const homeAnalysisBesiktasPrice = 'home.analysis_besiktas_price';
+  static const homeAnalysisBesiktasStatus = 'home.analysis_besiktas_status';
+  static const homeAnalysisBesiktasTime = 'home.analysis_besiktas_time';
+  static const homeAnalysisAcibademTitle = 'home.analysis_acibadem_title';
+  static const homeAnalysisAcibademPrice = 'home.analysis_acibadem_price';
+  static const homeAnalysisAcibademStatus = 'home.analysis_acibadem_status';
+  static const homeAnalysisAcibademTime = 'home.analysis_acibadem_time';
+  static const homeSeismicNetwork = 'home.seismic_network';
+  static const homeSeismicSync = 'home.seismic_sync';
+  static const homeSeismicOnline = 'home.seismic_online';
+
+  static const analyzePlaceholder = 'analyze.placeholder';
+  static const historyPlaceholder = 'history.placeholder';
 
   static const profileGuestName = 'profile.guest_name';
   static const profileLogout = 'profile.logout';

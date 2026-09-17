@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:home_lens/core/l10n/locale_keys.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class MainBottomNav extends StatelessWidget {
   const MainBottomNav({
@@ -12,20 +13,44 @@ class MainBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onSelect;
 
+  static const double reservedHeight = 148;
+
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return GlassTabBar.bottom(
       selectedIndex: currentIndex,
-      onDestinationSelected: onSelect,
-      destinations: [
-        NavigationDestination(
+      onTabSelected: onSelect,
+      selectedIconColor: colorScheme.primaryContainer,
+      selectedLabelColor: colorScheme.primaryContainer,
+      unselectedIconColor: colorScheme.onSurfaceVariant,
+      unselectedLabelColor: colorScheme.onSurfaceVariant,
+      textStyle: const TextStyle(
+        fontSize: 10,
+        height: 1,
+        letterSpacing: 0,
+        inherit: false,
+      ),
+      tabs: [
+        GlassTab(
           icon: const Icon(Icons.home_outlined),
-          selectedIcon: const Icon(Icons.home),
+          activeIcon: const Icon(Icons.home),
           label: LocaleKeys.mainHome.tr(),
         ),
-        NavigationDestination(
-          icon: const Icon(Icons.person_outline),
-          selectedIcon: const Icon(Icons.person),
+        GlassTab(
+          icon: const Icon(Icons.document_scanner_outlined),
+          activeIcon: const Icon(Icons.document_scanner),
+          label: LocaleKeys.mainAnalyze.tr(),
+        ),
+        GlassTab(
+          icon: const Icon(Icons.folder_open_outlined),
+          activeIcon: const Icon(Icons.folder_open),
+          label: LocaleKeys.mainHistory.tr(),
+        ),
+        GlassTab(
+          icon: const Icon(Icons.account_circle_outlined),
+          activeIcon: const Icon(Icons.account_circle),
           label: LocaleKeys.mainProfile.tr(),
         ),
       ],

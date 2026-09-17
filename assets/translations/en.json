@@ -12,6 +12,8 @@
   },
   "main": {
     "home": "Home",
+    "analyze": "Analyze",
+    "history": "History",
     "profile": "Profile"
   },
   "splash": {
@@ -111,7 +113,55 @@
     "get_started_quake_subtitle": "Official geological data & building risk score"
   },
   "home": {
-    "subtitle": "Home"
+    "hello": "Hello,",
+    "credits_left": "{count} credit left",
+    "user_name": "Ahmet",
+    "plan_free": "Free",
+    "notifications": "Notifications",
+    "quick_actions": "Quick actions",
+    "ai_active": "AI active",
+    "new_analysis": "New home analysis",
+    "new_analysis_subtitle": "Scan a screenshot",
+    "afad_query": "AFAD ground query",
+    "afad_query_subtitle": "Regional fault and ground acceleration",
+    "afad_version": "AFAD v4.2",
+    "how_to_analyze": "How to run an analysis?",
+    "ocr_insight": "OCR insight",
+    "accurate_ai": "For the most accurate AI analysis:",
+    "three_params": "3 key parameters",
+    "param_price_value": "3+1 Moda, 12,500,000 TL",
+    "param_price_label": "Price & location",
+    "param_age_value": "Building age: 2018 (6 years)",
+    "param_age_label": "Building age",
+    "param_area_value": "120 m² gross / 100 m² net",
+    "param_area_label": "Area m²",
+    "chip_price_district": "Price & neighborhood",
+    "chip_age": "Building age",
+    "chip_area": "m² details",
+    "guide_footnote": "Make sure these details are visible when you capture the listing screenshot. Our AI engine matches the metadata automatically.",
+    "recent_analyses": "My recent analyses",
+    "see_all": "See all",
+    "analysis_moda_title": "Kadıköy Moda 3+1",
+    "analysis_moda_price": "12,500,000 TL",
+    "analysis_moda_status": "85/100 Safe",
+    "analysis_moda_time": "2 hours ago",
+    "analysis_besiktas_title": "Beşiktaş 2+1",
+    "analysis_besiktas_price": "8,200,000 TL",
+    "analysis_besiktas_status": "Building age risk",
+    "analysis_besiktas_time": "Yesterday 16:40",
+    "analysis_acibadem_title": "Üsküdar Acıbadem 3+1",
+    "analysis_acibadem_price": "15,800,000 TL",
+    "analysis_acibadem_status": "92/100 Rock ground",
+    "analysis_acibadem_time": "3 days ago",
+    "seismic_network": "Seismic station network",
+    "seismic_sync": "Kandilli & AFAD live sync",
+    "seismic_online": "ONLINE"
+  },
+  "analyze": {
+    "placeholder": "The analysis flow will be added soon."
+  },
+  "history": {
+    "placeholder": "Your past analyses will appear here."
   },
   "profile": {
     "guest_name": "User",
