@@ -91,6 +91,83 @@ mixin _$ProfileViewModel on _ProfileViewModel, Store {
     return _$logoutAsyncAction.run(() => super.logout());
   }
 
+  late final _$_ProfileViewModelActionController = ActionController(
+    name: '_ProfileViewModel',
+    context: context,
+  );
+
+  @override
+  void changeAvatar() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.changeAvatar',
+    );
+    try {
+      return super.changeAvatar();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void openSettings() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.openSettings',
+    );
+    try {
+      return super.openSettings();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void buyCredits() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.buyCredits',
+    );
+    try {
+      return super.buyCredits();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void openPromo() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.openPromo',
+    );
+    try {
+      return super.openPromo();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void openGuide() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.openGuide',
+    );
+    try {
+      return super.openGuide();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void openSupport() {
+    final _$actionInfo = _$_ProfileViewModelActionController.startAction(
+      name: '_ProfileViewModel.openSupport',
+    );
+    try {
+      return super.openSupport();
+    } finally {
+      _$_ProfileViewModelActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''

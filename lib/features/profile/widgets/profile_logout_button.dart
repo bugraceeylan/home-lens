@@ -19,27 +19,67 @@ class ProfileLogoutButton extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return CustomContainer(
-      width: 0.9,
+      width: null,
       height: 0.06,
-      color: colorScheme.errorContainer,
+      color: colorScheme.errorContainer.withValues(alpha: 0.2),
       borderRadius: 12,
       alignment: Alignment.center,
       onTap: isLoading ? null : onLogout,
+      border: Border.all(color: colorScheme.error.withValues(alpha: 0.3)),
       child: isLoading
           ? SizedBox(
               width: 22,
               height: 22,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: colorScheme.onErrorContainer,
+                color: colorScheme.error,
               ),
             )
-          : Text(
-              LocaleKeys.profileLogout.tr(),
-              style: textTheme.titleMedium?.copyWith(
-                color: colorScheme.onErrorContainer,
-              ),
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.logout, size: 20, color: colorScheme.error),
+                const SizedBox(width: 6),
+                Text(
+                  LocaleKeys.profileLogout.tr(),
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colorScheme.error,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
+    );
+  }
+}
+
+class ProfileVersionFooter extends StatelessWidget {
+  const ProfileVersionFooter({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          LocaleKeys.profileVersion.tr(),
+          style: textTheme.labelSmall?.copyWith(color: colorScheme.outline),
+        ),
+        CustomContainer(
+          width: 0.01,
+          height: 0.005,
+          color: colorScheme.outlineVariant,
+          shape: BoxShape.circle,
+          margin: const EdgeInsets.symmetric(horizontal: 6),
+        ),
+        Text(
+          LocaleKeys.profileEngine.tr(),
+          style: textTheme.labelSmall?.copyWith(color: colorScheme.outline),
+        ),
+      ],
     );
   }
 }

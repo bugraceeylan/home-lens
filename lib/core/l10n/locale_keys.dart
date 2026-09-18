@@ -485,6 +485,31 @@ abstract final class LocaleKeys {
 
   static const profileGuestName = 'profile.guest_name';
   static const profileLogout = 'profile.logout';
+  static const profilePlanFree = 'profile.plan_free';
+  static const profileChangePhoto = 'profile.change_photo';
+  static const profileSettings = 'profile.settings';
+  static const profileCreditsLabel = 'profile.credits_label';
+  static const profileCreditsUnit = 'profile.credits_unit';
+  static const profileCreditsCaption = 'profile.credits_caption';
+  static const profileBuyCredits = 'profile.buy_credits';
+  static const profileStatAnalyzed = 'profile.stat_analyzed';
+  static const profileStatSaved = 'profile.stat_saved';
+  static const profileStatPdf = 'profile.stat_pdf';
+  static const profileSectionProperty = 'profile.section_property';
+  static const profileHistoryTitle = 'profile.history_title';
+  static const profileHistorySubtitle = 'profile.history_subtitle';
+  static const profileSectionRewards = 'profile.section_rewards';
+  static const profilePromoTitle = 'profile.promo_title';
+  static const profilePromoSubtitle = 'profile.promo_subtitle';
+  static const profileSectionSupport = 'profile.section_support';
+  static const profileGuideTitle = 'profile.guide_title';
+  static const profileGuideSubtitle = 'profile.guide_subtitle';
+  static const profileSupportTitle = 'profile.support_title';
+  static const profileSupportSubtitle = 'profile.support_subtitle';
+  static const profileAppSettingsTitle = 'profile.app_settings_title';
+  static const profileAppSettingsSubtitle = 'profile.app_settings_subtitle';
+  static const profileVersion = 'profile.version';
+  static const profileEngine = 'profile.engine';
 
   static const errorUnknown = 'error.unknown';
   static const errorNetwork = 'error.network';
